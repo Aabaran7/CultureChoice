@@ -36,6 +36,7 @@ const phases = {
   SPIN: 'spin',
   AGENCY_SATISFACTION: 'agencySatisfaction',
   NO_AGENCY_SATISFACTION: 'noAgencySatisfaction',
+  CONTROL_QUESTION: 'controlQuestion',
   ITI: 'iti',
   COMPLETE: 'complete'
 }
@@ -69,6 +70,7 @@ const computerSelectedWheel = ref(null)
 const confidenceRating = ref(null)
 const agencySatisfaction = ref(null)
 const noAgencySatisfaction = ref(null)
+const controlRating = ref(null) // 0 = no control, 50 = neutral, 100 = complete control
 const isApproved = ref(null)
 const results = ref([])
 const spinComplete = ref(false)
@@ -115,6 +117,58 @@ const isNonAgencyTutorialTrial = computed(() =>
 
 const displayTotalPoints = computed(() => totalPoints.value + (spinComplete.value ? trialPoints.value : 0))
 
+// Per-trial wheel layout:
+// We render wheels at triangle corners, but the task logic uses "logical" wheel IDs 0..2.
+// wheelCornerIds maps triangle corner slots -> logical wheel IDs for the current trial.
+// This mapping is randomized on every trial, independent of the triangle orientation.
+const wheelCornerIds = ref([0, 1, 2])
+
+const absoluteTrialNumber = computed(() => {
+  // Trial numbering starts at 1 for the first trial of the task.
+  const offsetInSubBlock = currentSubBlock.value === 'noAgency' ? 4 : 0
+  return currentMiniBlock.value * 8 + offsetInSubBlock + currentTrialInSubBlock.value + 1
+})
+
+// Post-block question order counterbalancing:
+// After each 4-trial post-block, we ask BOTH:
+// - "Happy with your lottery outcome?" (satisfaction)
+// - "How much control did you feel..." (control)
+// We alternate order each 4-trial block so it flips every time.
+//
+// Even index  -> happy first, control second
+// Odd index   -> control first, happy second
+const postBlockIndex = computed(() => {
+  // currentMiniBlock is 0-based, each mini-block has 2 post-blocks (agency then no-agency)
+  const subBlockOffset = currentSubBlock.value === 'agency' ? 0 : 1
+  return currentMiniBlock.value * 2 + subBlockOffset
+})
+const isHappyFirstForCurrentPostBlock = computed(() => postBlockIndex.value % 2 === 0)
+
+// Alternates each trial: trial 1 = point-up, trial 2 = point-down, etc.
+const isPointUp = computed(() => absoluteTrialNumber.value % 2 === 1)
+
+// Pyramid geometry:
+// - point-up: one wheel at the top center, two wheels at the bottom corners
+// - point-down: two wheels at the top corners, one wheel at the bottom center
+const pyramidCornerOffsetPx = computed(() => wheelSize.value * 0.75)
+const pyramidWidthPx = computed(() => wheelSize.value + 2 * pyramidCornerOffsetPx.value)
+// Make the vertical separation large enough to visually form a pyramid.
+// - top wheels at `top: 0`
+// - base wheels at `top: pyramidBottomY`
+// With `pyramidHeightPx = 2 * wheelSize`, the base starts at `top = wheelSize`.
+const pyramidHeightPx = computed(() => wheelSize.value * 2)
+const pyramidBottomY = computed(() => pyramidHeightPx.value - wheelSize.value)
+
+const shuffleWheelCornerIds = () => {
+  const ids = [0, 1, 2]
+  // Fisher-Yates
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[ids[i], ids[j]] = [ids[j], ids[i]]
+  }
+  wheelCornerIds.value = ids
+}
+
 // Initialize experiment
 const initializeExperiment = () => {
   const { trialsByMiniBlock, miniBlockMatrix } = generateTrialSequence(CONFIG.numMiniBlocks)
@@ -135,6 +189,7 @@ const startExperiment = () => {
 
 const startNonAgencyComputerChoice = () => {
   // Computer selects a wheel; participant only confirms this choice.
+  shuffleWheelCornerIds()
   computerSelectedWheel.value = Math.floor(Math.random() * 3)
   selectedWheel.value = computerSelectedWheel.value
   isApproved.value = false
@@ -163,6 +218,7 @@ const startNonAgencyComputerChoice = () => {
 
 const proceedFromBlockCue = () => {
   if (currentSubBlock.value === 'agency') {
+    shuffleWheelCornerIds()
     phase.value = phases.CHOICE
     api.log.log('Block cue acknowledged - agency Trial', completedTrialsCount.value + 1)
   } else {
@@ -240,6 +296,38 @@ const proceedToSpin = () => {
   }
 }
 
+const advanceAfterPostBlockQuestions = () => {
+  // Called only once both post-block questions have been answered.
+  // At this moment currentSubBlock represents the post-block that just ended.
+  if (currentSubBlock.value === 'agency') {
+    // Next is the no-agency part of the same mini-block.
+    currentSubBlock.value = 'noAgency'
+    currentTrialInSubBlock.value = 0
+    agencySatisfaction.value = null
+    controlRating.value = null
+    blockCueType.value = 'noAgency'
+    phase.value = phases.BLOCK_CUE
+  } else {
+    // Finished the no-agency part; move to next mini-block (or complete).
+    currentMiniBlock.value++
+
+    if (currentMiniBlock.value >= CONFIG.numMiniBlocks) {
+      if (IS_PRACTICE) {
+        finish()
+        return
+      }
+      phase.value = phases.COMPLETE
+    } else {
+      currentSubBlock.value = 'agency'
+      currentTrialInSubBlock.value = 0
+      noAgencySatisfaction.value = null
+      controlRating.value = null
+      blockCueType.value = 'agency'
+      phase.value = phases.BLOCK_CUE
+    }
+  }
+}
+
 const handleSpinComplete = () => {
   spinComplete.value = true
   api.log.log('Spin completed')
@@ -287,13 +375,22 @@ const completeCurrentTrial = () => {
 
   // If sub-block is complete (4 trials)
   if (currentTrialInSubBlock.value >= 4) {
-    if (currentSubBlock.value === 'agency') {
-      phase.value = phases.AGENCY_SATISFACTION
+    // After each 4-trial post-block, ask BOTH:
+    // - "Happy with your lottery outcome?" (satisfaction)
+    // - control feeling question
+    // Order is counterbalanced per post-block.
+    if (isHappyFirstForCurrentPostBlock.value) {
+      if (currentSubBlock.value === 'agency') {
+        phase.value = phases.AGENCY_SATISFACTION
+      } else {
+        phase.value = phases.NO_AGENCY_SATISFACTION
+      }
     } else {
-      phase.value = phases.NO_AGENCY_SATISFACTION
+      phase.value = phases.CONTROL_QUESTION
     }
   } else {
     if (currentSubBlock.value === 'agency') {
+      shuffleWheelCornerIds()
       phase.value = phases.CHOICE
     } else {
       // For non-agency, the computer selects on every trial; go directly
@@ -311,13 +408,17 @@ const completeAgencySatisfaction = () => {
     })
     api.saveData()
   }
-
-  // Move to no-agency block: show cue then choice
-  currentSubBlock.value = 'noAgency'
-  currentTrialInSubBlock.value = 0
+  // Clear local state; control question might come next.
   agencySatisfaction.value = null
-  blockCueType.value = 'noAgency'
-  phase.value = phases.BLOCK_CUE
+
+  if (isHappyFirstForCurrentPostBlock.value) {
+    // Happy question was asked first, so now show control.
+    controlRating.value = null
+    phase.value = phases.CONTROL_QUESTION
+  } else {
+    // Control was asked first, so advance after happy.
+    advanceAfterPostBlockQuestions()
+  }
 }
 
 const completeNoAgencySatisfaction = () => {
@@ -328,22 +429,53 @@ const completeNoAgencySatisfaction = () => {
     })
     api.saveData()
   }
+  // Clear local state; control question might come next.
+  noAgencySatisfaction.value = null
 
-  // Move to next mini-block
-  currentMiniBlock.value++
-
-  if (currentMiniBlock.value >= CONFIG.numMiniBlocks) {
-    if (IS_PRACTICE) {
-      finish()
-      return
-    }
-    phase.value = phases.COMPLETE
+  if (isHappyFirstForCurrentPostBlock.value) {
+    // Happy question was asked first, so now show control.
+    controlRating.value = null
+    phase.value = phases.CONTROL_QUESTION
   } else {
-    currentSubBlock.value = 'agency'
-    currentTrialInSubBlock.value = 0
-    noAgencySatisfaction.value = null
-    blockCueType.value = 'agency'
-    phase.value = phases.BLOCK_CUE
+    // Control was asked first, so advance after happy.
+    advanceAfterPostBlockQuestions()
+  }
+}
+
+const completeControlQuestion = () => {
+  if (controlRating.value === null) return
+
+  if (!IS_PRACTICE) {
+    const payload = {
+      miniBlock: currentMiniBlock.value + 1,
+    }
+    // Store control rating in both condition keys so analyses can separate by block type.
+    if (currentSubBlock.value === 'agency') {
+      payload.agencyControlRating = controlRating.value
+      payload.noAgencyControlRating = null
+    } else {
+      payload.noAgencyControlRating = controlRating.value
+      payload.agencyControlRating = null
+    }
+    api.recordData(payload)
+    api.saveData()
+  }
+
+  // Capture locally and clear so the UI can't "carry" old state.
+  controlRating.value = null
+
+  if (isHappyFirstForCurrentPostBlock.value) {
+    // Happy was asked first, so now advance after control.
+    advanceAfterPostBlockQuestions()
+  } else {
+    // Control was asked first, so now show the happy question.
+    if (currentSubBlock.value === 'agency') {
+      agencySatisfaction.value = null
+      phase.value = phases.AGENCY_SATISFACTION
+    } else {
+      noAgencySatisfaction.value = null
+      phase.value = phases.NO_AGENCY_SATISFACTION
+    }
   }
 }
 
@@ -488,18 +620,101 @@ api.setAutofill(autofill)
     <div v-else-if="phase === phases.CHOICE" class="space-y-6">
       <div class="pt-10 sm:pt-16 md:pt-24 lg:pt-28"></div>
       <p class="text-center text-xl sm:text-2xl font-semibold text-foreground">Select a wheel</p>
-      <div ref="containerEl" class="grid grid-cols-1 md:grid-cols-3 place-items-center gap-4 sm:gap-6 md:gap-8">
-        <RouletteWheel
-          v-for="(wheel, index) in 3"
-          :key="index"
-          :probability="currentTrialData.probability"
-          :wheel-index="index"
-          :size="wheelSize"
-          :is-selected="currentSubBlock === 'agency' && selectedWheel === index"
-          :is-computer-choice="false"
-          :disabled="currentSubBlock === 'noAgency'"
-          @click="handleWheelChoice(index)"
-        />
+      <div
+        ref="containerEl"
+        class="relative mx-auto"
+        :style="{ width: `${pyramidWidthPx}px`, height: `${pyramidHeightPx}px` }"
+      >
+        <template v-if="isPointUp">
+          <!-- Point-up pyramid: 1 wheel on top, 2 wheels on the base -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-top-${wheelCornerIds[0]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[0]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: '0px' }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[0]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[0])"
+          />
+
+          <!-- Base-left -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-bl-${wheelCornerIds[1]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: '0px', top: `${pyramidBottomY}px` }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[1]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[1])"
+          />
+
+          <!-- Base-right -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-br-${wheelCornerIds[2]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: `${pyramidBottomY}px`,
+            }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[2]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[2])"
+          />
+        </template>
+
+        <template v-else>
+          <!-- Point-down pyramid: 2 wheels on top, 1 wheel on the base -->
+          <!-- Top-left -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-tl-${wheelCornerIds[0]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[0]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: '0px', top: '0px' }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[0]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[0])"
+          />
+
+          <!-- Top-right -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-tr-${wheelCornerIds[1]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: '0px',
+            }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[1]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[1])"
+          />
+
+          <!-- Base (bottom center) -->
+          <RouletteWheel
+            :key="`choice-${absoluteTrialNumber}-bottom-${wheelCornerIds[2]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: `${pyramidBottomY}px` }"
+            :is-selected="currentSubBlock === 'agency' && selectedWheel === wheelCornerIds[2]"
+            :is-computer-choice="false"
+            :disabled="currentSubBlock === 'noAgency'"
+            @click="handleWheelChoice(wheelCornerIds[2])"
+          />
+        </template>
       </div>
       
     </div>
@@ -514,19 +729,103 @@ api.setAutofill(autofill)
           </p>
         </div>
 
-        <div ref="containerEl" class="grid grid-cols-1 md:grid-cols-3 place-items-center gap-4 sm:gap-6 md:gap-8">
+      <div
+        ref="containerEl"
+        class="relative mx-auto"
+        :style="{ width: `${pyramidWidthPx}px`, height: `${pyramidHeightPx}px` }"
+      >
+        <template v-if="isPointUp">
+          <!-- Point-up pyramid: 1 wheel on top, 2 wheels on the base -->
+          <!-- Top -->
           <RouletteWheel
-            v-for="(wheel, index) in 3"
-            :key="index"
+            :key="`approval-${absoluteTrialNumber}-top-${wheelCornerIds[0]}`"
             :probability="currentTrialData.probability"
-            :wheel-index="index"
+            :wheel-index="wheelCornerIds[0]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: '0px' }"
+            :is-selected="false"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
+            :disabled="wheelCornerIds[0] !== computerSelectedWheel"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
+          />
+
+          <!-- Base-left -->
+          <RouletteWheel
+            :key="`approval-${absoluteTrialNumber}-bl-${wheelCornerIds[1]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :style="{ position: 'absolute', left: '0px', top: `${pyramidBottomY}px` }"
+            :is-selected="false"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
+            :disabled="wheelCornerIds[1] !== computerSelectedWheel"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
+          />
+
+          <!-- Base-right -->
+          <RouletteWheel
+            :key="`approval-${absoluteTrialNumber}-br-${wheelCornerIds[2]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: `${pyramidBottomY}px`,
+            }"
+            :is-selected="false"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
+            :disabled="wheelCornerIds[2] !== computerSelectedWheel"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
+          />
+        </template>
+
+        <template v-else>
+          <!-- Point-down pyramid: 2 wheels on top, 1 wheel on the base -->
+          <!-- Top-left -->
+          <RouletteWheel
+            :key="`approval-${absoluteTrialNumber}-tl-${wheelCornerIds[0]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[0]"
             :size="wheelSize"
             :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === index"
-            :disabled="index !== computerSelectedWheel"
-            @click="handleComputerChoiceConfirm(index)"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
+            :disabled="wheelCornerIds[0] !== computerSelectedWheel"
+            :style="{ position: 'absolute', left: '0px', top: '0px' }"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
           />
-        </div>
+
+          <!-- Top-right -->
+          <RouletteWheel
+            :key="`approval-${absoluteTrialNumber}-tr-${wheelCornerIds[1]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :is-selected="false"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
+            :disabled="wheelCornerIds[1] !== computerSelectedWheel"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: '0px',
+            }"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
+          />
+
+          <!-- Base (bottom center) -->
+          <RouletteWheel
+            :key="`approval-${absoluteTrialNumber}-bottom-${wheelCornerIds[2]}`"
+            :probability="currentTrialData.probability"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :is-selected="false"
+            :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
+            :disabled="wheelCornerIds[2] !== computerSelectedWheel"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: `${pyramidBottomY}px` }"
+            @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
+          />
+        </template>
+      </div>
       </div>
     </div>
 
@@ -566,23 +865,121 @@ api.setAutofill(autofill)
     <div v-else-if="phase === phases.SPIN" class="space-y-6">
       <div class="text-center">
         <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4">{{ animationsEnabled ? 'Wheel Spinning...' : 'Outcome' }}</h2>
-        <p class="text-muted-foreground" v-if="animationsEnabled">
+        <p
+          class="text-muted-foreground"
+          :class="{ invisible: !animationsEnabled }"
+        >
           The selected wheel is spinning to reveal the outcome.
         </p>
       </div>
       
-      <div class="pt-16 md:pt-24 lg:pt-28"></div>
-      <div ref="containerEl" class="flex justify-center">
-        <RouletteWheel
-          :probability="currentTrialData?.probability || 0.5"
-          :wheel-index="selectedWheel !== null ? selectedWheel : 0"
-          :size="wheelSize"
-          :is-selected="false"
-          :disabled="true"
-          :is-spinning="isWheelSpinning"
-          :outcome="currentTrialData?.outcomeWin"
-          @spin-complete="handleSpinComplete"
-        />
+      <div
+        ref="containerEl"
+        class="relative mx-auto"
+        :style="{ width: `${pyramidWidthPx}px`, height: `${pyramidHeightPx}px` }"
+      >
+        <template v-if="isPointUp">
+          <!-- Point-up pyramid: 1 wheel on top, 2 wheels on the base -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-top-${wheelCornerIds[0]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[0]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: '0px' }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[0]"
+            :outcome="selectedWheel === wheelCornerIds[0] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+
+          <!-- Base-left -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-bl-${wheelCornerIds[1]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{ position: 'absolute', left: '0px', top: `${pyramidBottomY}px` }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[1]"
+            :outcome="selectedWheel === wheelCornerIds[1] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+
+          <!-- Base-right -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-br-${wheelCornerIds[2]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: `${pyramidBottomY}px`,
+            }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[2]"
+            :outcome="selectedWheel === wheelCornerIds[2] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+        </template>
+
+        <template v-else>
+          <!-- Point-down pyramid: 2 wheels on top, 1 wheel on the base -->
+          <!-- Top-left -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-tl-${wheelCornerIds[0]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[0]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{ position: 'absolute', left: '0px', top: '0px' }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[0]"
+            :outcome="selectedWheel === wheelCornerIds[0] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+
+          <!-- Top-right -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-tr-${wheelCornerIds[1]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[1]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{
+              position: 'absolute',
+              left: `${pyramidWidthPx - wheelSize}px`,
+              top: '0px',
+            }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[1]"
+            :outcome="selectedWheel === wheelCornerIds[1] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+
+          <!-- Base (bottom center) -->
+          <RouletteWheel
+            :key="`spin-${absoluteTrialNumber}-bottom-${wheelCornerIds[2]}`"
+            :probability="currentTrialData?.probability || 0.5"
+            :wheel-index="wheelCornerIds[2]"
+            :size="wheelSize"
+            :is-selected="false"
+            :disabled="true"
+            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: `${pyramidBottomY}px` }"
+            :is-spinning="isWheelSpinning && selectedWheel === wheelCornerIds[2]"
+            :outcome="selectedWheel === wheelCornerIds[2] ? currentTrialData?.outcomeWin : null"
+            :is-computer-choice="false"
+            @spin-complete="handleSpinComplete"
+          />
+        </template>
       </div>
       
       <div v-if="spinComplete" class="text-center">
@@ -651,6 +1048,39 @@ api.setAutofill(autofill)
       </div>
       <div class="text-center mt-2">
         <Button @click="completeNoAgencySatisfaction" :disabled="noAgencySatisfaction === null" size="lg">
+          Continue
+        </Button>
+      </div>
+    </div>
+
+    <!-- Control Question Phase -->
+    <div v-else-if="phase === phases.CONTROL_QUESTION" class="space-y-6">
+      <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
+        <div class="text-center mb-4 max-w-2xl mx-auto px-2">
+          <h2 class="text-xl font-bold mb-1">Block Complete</h2>
+          <p class="text-muted-foreground">
+            How much control did you feel you had over your choices in the last 4 rounds?
+          </p>
+        </div>
+
+        <RatingScale
+          label=""
+          :min="0"
+          :max="100"
+          :value="controlRating"
+          leftIcon="thumbs"
+          :hideLabels="true"
+          :hideValue="true"
+          :wide="true"
+          widthClass="w-[40vw] md:w-[35vw] lg:w-[30vw]"
+          trackHeightClass="h-[12px]"
+          :largeIcons="true"
+          @change="(val) => (controlRating = val)"
+        />
+      </div>
+
+      <div class="text-center">
+        <Button @click="completeControlQuestion" :disabled="controlRating === null" size="lg">
           Continue
         </Button>
       </div>

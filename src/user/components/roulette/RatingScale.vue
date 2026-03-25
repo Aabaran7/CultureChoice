@@ -69,7 +69,8 @@ const emit = defineEmits(['change'])
 // Minimal UI; no quick presets
 
 // Current rating value
-const currentValue = ref(props.value || 50)
+// Use nullish coalescing so `0` is treated as a valid value (not replaced by 50).
+const currentValue = ref(props.value ?? 50)
 
 // Handle slider change
 const handleSliderChange = (event) => {

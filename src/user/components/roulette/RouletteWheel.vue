@@ -136,8 +136,9 @@ const getOutcomeRotation = (withExtraSpins = true) => {
   // Random segment of correct type
   const targetSegmentIndex = targetSegments[Math.floor(Math.random() * targetSegments.length)]
   
-  // Base angle within the correct outcome segment
-  const baseAngle = targetSegmentIndex * segmentAngle + Math.random() * segmentAngle + wheelRotation
+  // Land the pointer in the exact middle of the selected segment.
+  // This avoids edge cases where the pointer overlaps a color transition.
+  const baseAngle = targetSegmentIndex * segmentAngle + segmentAngle / 2 + wheelRotation
   return withExtraSpins ? baseAngle + 720 : baseAngle
 }
 
@@ -217,7 +218,7 @@ watch(() => props.isSpinning, (newVal) => {
     <div 
       v-if="isComputerChoice"
       class="absolute rounded-full border-4 border-primary animate-pulse shadow-lg"
-      :style="{ width: `${props.size}px`, height: `${props.size}px`, top: '-4px', left: '-4px' }"
+      :style="{ width: `${props.size}px`, height: `${props.size}px`, top: '0px', left: '0px' }"
     />
     
     <!-- SVG Wheel -->
