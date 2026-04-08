@@ -841,7 +841,7 @@ api.setAutofill(autofill)
           <h2 class="text-xl font-bold mb-1">Rate Your Confidence</h2>
           <p class="text-muted-foreground">
             After each trial, rate how confident you are that you will win on the spin. Move the slider from
-            &quot;not at all confident&quot; to &quot;very confident&quot;.
+            &quot;not confident at all&quot; to &quot;extremely confident&quot;.
           </p>
         </div>
       <RatingScale
@@ -1127,7 +1127,7 @@ api.setAutofill(autofill)
         <h2 class="text-xl font-bold">Confidence rating</h2>
         <p>
           After each trial, rate <span class="font-semibold">how confident</span> you were about your choice.
-          Move the slider from “not at all confident” to “very confident”. You will do this after every trial in the task.
+          Move the slider from “not confident at all” to “extremely confident”. You will do this after every trial in the task.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 2">Got it</Button>
