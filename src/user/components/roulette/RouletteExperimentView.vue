@@ -608,7 +608,12 @@ api.setAutofill(autofill)
     <div v-else-if="phase === phases.BLOCK_CUE" class="text-center">
       <div class="flex flex-col items-center justify-center min-h-[50vh] gap-[7.5rem]">
         <h2 class="text-2xl sm:text-3xl font-bold">
-          {{ blockCueType === 'agency' ? 'For the next 4 trials, you decide.' : 'For the next 4 trials, the computer decides.' }}
+          <template v-if="blockCueType === 'agency'">
+            For the next 4 trials, <span class="font-semibold">you decide</span>.
+          </template>
+          <template v-else>
+            For the next 4 trials, <span class="font-semibold">the computer decides</span>.
+          </template>
         </h2>
         <Button @click="proceedFromBlockCue" size="lg">
           Continue
@@ -1136,7 +1141,7 @@ api.setAutofill(autofill)
       class="absolute inset-0 bg-black/50 flex items-center justify-center z-20"
     >
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
-        <h2 class="text-xl font-bold">When the computer decides</h2>
+        <h2 class="text-xl font-bold">When <span class="font-semibold">the computer decides</span></h2>
         <p>
           Here, the <span class="font-semibold">computer has chosen one wheel for you</span>.
           The <span class="font-semibold">pulsing wheel</span> shows which one it selected.
@@ -1157,7 +1162,7 @@ api.setAutofill(autofill)
         <h2 class="text-xl font-bold">If you don&apos;t click in time</h2>
         <p>
           In the main task, you will have a <span class="font-semibold">short time</span> to click the pulsing wheel
-          when the computer decides. If you do not click in time, the trial will still continue, but we may treat it as
+          when <span class="font-semibold">the computer decides</span>. If you do not click in time, the trial will still continue, but we may treat it as
           <span class="font-semibold">low engagement</span> and ignore it in our analyses.
         </p>
         <div class="text-right">
