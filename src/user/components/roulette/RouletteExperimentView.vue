@@ -590,7 +590,7 @@ api.setAutofill(autofill)
       <div class="max-w-2xl mx-auto space-y-4">
         <p v-if="IS_PRACTICE" class="text-lg">
           Before the main task, you&apos;ll complete a short practice. The three wheels always have equal chances of winning.
-          Each WIN earns {{ WIN_POINTS }} points; losses earn 0. Practice points don&apos;t count.
+          Each WIN earns {{ WIN_POINTS }} points; losses earn 0 points, but no points are deducted. The points earned during these practice rounds do not count.
         </p>
         <template v-else>
           <p class="text-lg">
@@ -1104,8 +1104,8 @@ api.setAutofill(autofill)
         </p>
         <p>
           Points: each <span class="font-semibold">WIN</span> is worth <span class="font-semibold">{{ WIN_POINTS }}</span> points.
-          Each <span class="font-semibold">LOSS</span> is worth <span class="font-semibold">0</span> points.
-          (In practice, points are shown for learning only.)
+          Each <span class="font-semibold">LOSS</span> is worth <span class="font-semibold">0</span> points, but no points are deducted.
+          The points earned during these practice rounds do not count.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 1">Got it</Button>
