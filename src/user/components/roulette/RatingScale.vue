@@ -61,7 +61,7 @@ const props = defineProps({
   rightIcon: {
     type: String,
     default: '' // kept for symmetry; not strictly needed
-  }
+  },
 })
 
 const emit = defineEmits(['change'])
@@ -104,9 +104,9 @@ const isQuickRatingSelected = (value) => currentValue.value === value
     <!-- Slider with optional end icons -->
     <div class="px-4">
       <div class="flex items-center gap-3">
-        <div class="w-8 shrink-0 text-foreground" aria-hidden="true">
-          <span v-if="leftIcon === 'thumbs'" :class="largeIcons ? 'text-3xl leading-none' : 'text-xl leading-none'">😞</span>
-          <component v-else-if="leftIcon === 'faces'" :is="Frown" :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'" />
+        <div class="w-8 shrink-0 text-foreground flex items-center justify-center" aria-hidden="true">
+          <component v-if="leftIcon === 'thumbs'" :is="ThumbsDown" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
+          <component v-else-if="leftIcon === 'faces'" :is="Frown" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
         </div>
       <input
         type="range"
@@ -118,9 +118,20 @@ const isQuickRatingSelected = (value) => currentValue.value === value
         :class="`w-full ${trackHeightClass || 'h-2'} bg-gray-200 rounded-lg appearance-none cursor-pointer slider`"
         :style="`touch-action: manipulation; background: linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb 100%)`"
       />
-        <div class="w-8 shrink-0 text-foreground" aria-hidden="true">
-          <span v-if="leftIcon === 'thumbs'" :class="largeIcons ? 'text-3xl leading-none' : 'text-xl leading-none'">😊</span>
-          <component v-else-if="leftIcon === 'faces'" :is="Smile" :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'" />
+        <div class="w-8 shrink-0 text-foreground flex items-center justify-center" aria-hidden="true">
+          <component v-if="leftIcon === 'thumbs'" :is="ThumbsUp" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
+          <component v-else-if="leftIcon === 'faces'" :is="Smile" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
+        </div>
+      </div>
+
+      <div v-if="leftIcon === 'thumbs'" class="flex items-start gap-3 mt-2">
+        <div class="w-8 shrink-0 text-[10px] leading-tight text-muted-foreground text-center">
+          not confident<br />
+          at all
+        </div>
+        <div class="flex-1" />
+        <div class="w-8 shrink-0 text-[10px] leading-tight text-muted-foreground text-center">
+          extremely confident
         </div>
       </div>
       

@@ -589,7 +589,7 @@ api.setAutofill(autofill)
       <h1 class="text-3xl font-bold">Spinning Wheel Experiment</h1>
       <div class="max-w-2xl mx-auto space-y-4">
         <p v-if="IS_PRACTICE" class="text-lg">
-          Before the main task, you&apos;ll complete a short practice. The three wheels always have equal chances of winning.
+          Before the main task, you will complete a short practice. The three wheels always have equal chances of winning.
           Each WIN earns {{ WIN_POINTS }} points; losses earn 0 points, but no points are deducted. The points earned during these practice rounds do not count.
         </p>
         <template v-else>
@@ -607,12 +607,12 @@ api.setAutofill(autofill)
     <!-- Block cue: "you decide" / "computer decides" before each 4-trial block -->
     <div v-else-if="phase === phases.BLOCK_CUE" class="text-center">
       <div class="flex flex-col items-center justify-center min-h-[50vh] gap-[7.5rem]">
-        <h2 class="text-2xl sm:text-3xl font-bold">
+        <h2 class="text-2xl sm:text-3xl font-semibold">
           <template v-if="blockCueType === 'agency'">
-            For the next 4 trials, <span class="font-semibold">you decide</span>.
+            For the next 4 trials, <span class="font-bold">you decide</span>.
           </template>
           <template v-else>
-            For the next 4 trials, <span class="font-semibold">the computer decides</span>.
+            For the next 4 trials, <span class="font-bold">the computer decides</span>.
           </template>
         </h2>
         <Button @click="proceedFromBlockCue" size="lg">
@@ -839,10 +839,7 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Rate Your Confidence</h2>
-          <p class="text-muted-foreground">
-            After each trial, rate how confident you are that you will win on the spin. Move the slider from
-            &quot;not confident at all&quot; to &quot;extremely confident&quot;.
-          </p>
+          
         </div>
       <RatingScale
         label=""
@@ -1073,7 +1070,7 @@ api.setAutofill(autofill)
           :min="0"
           :max="100"
           :value="controlRating"
-          leftIcon="thumbs"
+          leftIcon="faces"
           :hideLabels="true"
           :hideValue="true"
           :wide="true"
@@ -1099,8 +1096,11 @@ api.setAutofill(autofill)
     >
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Choosing a wheel</h2>
+        <p class="text-foreground">
+          Now you will do a practice round. After this, you will take a short quiz, and then the main experiment will begin.
+        </p>
         <p class="text-muted-foreground">
-          You will always see three wheels. Green is the winning colour: if after spinning, the hand is pointing to a green field, you win 50 points. Red is the losing colour: if after spinning, the hand is pointing to a red field, you win 0 points, but no points are deducted. All three wheels have the same probability of winning – there is no better wheel. In you decide blocks, click on one wheel to select it. You will now practice the selection. Note that points won in the practice round do not count.
+          You will always see three wheels. <span class="font-bold">Green is the winning colour</span>: if after spinning, the hand is pointing to a green field, you <span class="font-bold">win 50 points</span>. Red is the losing colour: if after spinning, the hand is pointing to a red field, you <span class="font-bold">win 0 points</span>. All three wheels have the same probability of winning – there is no “better” wheel. In <span class="font-bold">you decide blocks</span>, click on one wheel to select it. You will now practice the selection. Note that points won in the practice round do not count towards your total.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 1">Got it</Button>
@@ -1116,7 +1116,8 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Confidence rating</h2>
         <p>
-          Move the slider to indicate how confident you are about winning. Move the slider from not confident at all to extremely confident.
+          After each trial, rate how confident you are about wining. Move the slider from “not confident at
+          all” to “extremely confident”. You will do this after every trial in the task
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 2">Got it</Button>
@@ -1130,9 +1131,9 @@ api.setAutofill(autofill)
       class="absolute inset-0 bg-black/50 flex items-center justify-center z-20"
     >
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
-        <h2 class="text-xl font-bold">When <span class="font-semibold">the computer decides</span></h2>
-        <p>
-          In the computer decides blocks, the wheel will be chosen for you. You must click on the chosen wheel, which will be pulsing, to confirm. All three wheels again have the same probability of winning. You will now practice this block. As before, points won in the practice round do not count.
+        <h2 class="text-xl font-semibold">When <span class="font-bold">the computer decides</span></h2>
+        <p class="text-foreground">
+          In <span class="font-bold">the computer decides</span> blocks, the wheel will be chosen for you. You must click on the chosen wheel, which will be pulsing, to confirm. All three wheels again have the same probability of winning. You will now practice this block. As before, points won in the practice round do not count towards your total.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 11">Got it</Button>
