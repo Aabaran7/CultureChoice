@@ -266,7 +266,7 @@ watch(() => props.isSpinning, (newVal) => {
           // stays on the winning/losing color after the spin completes.
           transform: `rotate(${targetRotation}deg)`,
           // Shorter spin duration for a snappier feel (see Jiwa-style tasks)
-          transition: props.isSpinning ? 'transform 1.5s ease-out' : 'none'
+          transition: props.isSpinning ? 'transform 1s ease-out' : 'none'
         }"
         @transitionend="handleAnimationComplete"
       >
