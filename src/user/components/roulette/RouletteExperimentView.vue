@@ -78,6 +78,8 @@ const totalMiniBlocks = ref(CONFIG.numMiniBlocks)
 const ackTimeoutId = ref(null)
 // For non-agency trials: true if participant clicked the pulsing wheel in time, false if timeout
 const computerChoiceAcknowledged = ref(false)
+
+const previousOverflow = { html: '', body: '' }
 // Which cue to show on BLOCK_CUE: 'agency' | 'noAgency'
 const blockCueType = ref('agency')
 // Points
@@ -517,6 +519,12 @@ const finish = () => {
 
 // Initialize on mount
 onMounted(async () => {
+  // Lock page scrolling for the entire spinning-wheel task (practice + main)
+  previousOverflow.html = document.documentElement.style.overflow
+  previousOverflow.body = document.body.style.overflow
+  document.documentElement.style.overflow = 'hidden'
+  document.body.style.overflow = 'hidden'
+
   // Ensure Firebase anonymous auth is established early and wait for doc creation
   await api.connectDB()
   initializeExperiment()
@@ -544,6 +552,8 @@ onMounted(async () => {
 })
 onUnmounted(() => {
   window.removeEventListener('resize', () => {})
+  document.documentElement.style.overflow = previousOverflow.html
+  document.body.style.overflow = previousOverflow.body
 })
 
 watch(() => phase.value, () => {
@@ -583,7 +593,11 @@ api.setAutofill(autofill)
 </script>
 
 <template>
-  <ConstrainedPage :responsiveUI="api.config.responsiveUI" :fluidHeight="true" class="p-4 md:p-8 relative overflow-x-hidden">
+  <ConstrainedPage
+    :responsiveUI="api.config.responsiveUI"
+    :fluidHeight="true"
+    class="p-4 md:p-8 relative overflow-hidden overflow-x-hidden mt-0 mb-0 h-screen"
+  >
     <!-- Instructions Phase -->
     <div v-if="phase === phases.INSTRUCTIONS" class="text-center space-y-6">
       <h1 class="text-3xl font-bold">Spinning Wheel Experiment</h1>
