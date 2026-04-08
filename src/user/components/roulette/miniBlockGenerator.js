@@ -24,15 +24,15 @@ function generatePermutation(n) {
  * @returns {number[][]} The permuted matrix
  */
 function applyColumnPermutation(matrix, permutation) {
-  const result = matrix.map(row => [...row])
-  const temp = matrix.map(row => [...row])
-  
+  const result = matrix.map((row) => [...row])
+  const temp = matrix.map((row) => [...row])
+
   for (let i = 0; i < permutation.length; i++) {
     for (let j = 0; j < matrix.length; j++) {
       result[j][i] = temp[j][permutation[i]]
     }
   }
-  
+
   return result
 }
 
@@ -57,10 +57,10 @@ function shuffleArray(array) {
  */
 function validateMiniBlocks(matrix) {
   // Check dimensions (4×5)
-  if (matrix.length !== 4 || matrix.some(row => row.length !== 5)) {
+  if (matrix.length !== 4 || matrix.some((row) => row.length !== 5)) {
     return false
   }
-  
+
   // Check each row has correct number of wins
   const expectedWins = [1, 2, 3, 4]
   for (let row = 0; row < 4; row++) {
@@ -69,7 +69,7 @@ function validateMiniBlocks(matrix) {
       return false
     }
   }
-  
+
   // Check no column is all 0s or all 1s
   for (let col = 0; col < 5; col++) {
     const columnSum = matrix.reduce((sum, row) => sum + row[col], 0)
@@ -77,7 +77,7 @@ function validateMiniBlocks(matrix) {
       return false
     }
   }
-  
+
   return true
 }
 
@@ -88,27 +88,24 @@ function validateMiniBlocks(matrix) {
  */
 export function generateMiniBlocks() {
   const maxAttempts = 1000
-  
+
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     // Create 4×5 matrix
     const matrix = [[], [], [], []]
-    
+
     // Each row has k wins: [1, 2, 3, 4]
     const winsPerRow = [1, 2, 3, 4]
-    
+
     for (let row = 0; row < 4; row++) {
       const numWins = winsPerRow[row]
-      const outcomes = [
-        ...Array(numWins).fill(1),
-        ...Array(5 - numWins).fill(0)
-      ]
+      const outcomes = [...Array(numWins).fill(1), ...Array(5 - numWins).fill(0)]
       matrix[row] = shuffleArray(outcomes)
     }
-    
+
     // Apply joint random column permutation
     const columnPermutation = generatePermutation(5)
     const permutedMatrix = applyColumnPermutation(matrix, columnPermutation)
-    
+
     // Validate the matrix
     if (validateMiniBlocks(permutedMatrix)) {
       console.log(`Mini-blocks generated successfully after ${attempt + 1} attempts`)
@@ -116,16 +113,16 @@ export function generateMiniBlocks() {
       return permutedMatrix
     }
   }
-  
+
   // Fallback matrix if generation fails
   console.warn('Mini-block generation failed after 1000 attempts, using fallback matrix')
   const fallbackMatrix = [
     [1, 0, 1, 0, 0], // 20% - 1 win
     [1, 1, 0, 1, 0], // 40% - 2 wins
     [1, 1, 1, 0, 1], // 60% - 3 wins
-    [1, 1, 1, 1, 0]  // 80% - 4 wins
+    [1, 1, 1, 1, 0], // 80% - 4 wins
   ]
-  
+
   console.log('Using fallback matrix:', fallbackMatrix)
   return fallbackMatrix
 }
