@@ -105,11 +105,8 @@ const isQuickRatingSelected = (value) => currentValue.value === value
     <div class="px-4">
       <div class="flex items-center gap-3">
         <div class="w-8 shrink-0 text-foreground" aria-hidden="true">
-          <component
-            :is="leftIcon === 'thumbs' ? ThumbsDown : (leftIcon === 'faces' ? Frown : null)"
-            v-if="leftIcon"
-            :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'"
-          />
+          <span v-if="leftIcon === 'thumbs'" :class="largeIcons ? 'text-3xl leading-none' : 'text-xl leading-none'">😞</span>
+          <component v-else-if="leftIcon === 'faces'" :is="Frown" :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'" />
         </div>
       <input
         type="range"
@@ -122,11 +119,8 @@ const isQuickRatingSelected = (value) => currentValue.value === value
         :style="`touch-action: manipulation; background: linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb 100%)`"
       />
         <div class="w-8 shrink-0 text-foreground" aria-hidden="true">
-          <component
-            :is="leftIcon === 'thumbs' ? ThumbsUp : (leftIcon === 'faces' ? Smile : null)"
-            v-if="leftIcon"
-            :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'"
-          />
+          <span v-if="leftIcon === 'thumbs'" :class="largeIcons ? 'text-3xl leading-none' : 'text-xl leading-none'">😊</span>
+          <component v-else-if="leftIcon === 'faces'" :is="Smile" :class="largeIcons ? 'w-8 h-8' : 'w-5 h-5'" />
         </div>
       </div>
       
