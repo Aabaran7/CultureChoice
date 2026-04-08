@@ -1100,17 +1100,7 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Choosing a wheel</h2>
         <p class="text-muted-foreground">
-          Practice round. After this, you&apos;ll take a short quiz, then the main task will begin.
-        </p>
-        <p>
-          You will often see three wheels like this. In <span class="font-semibold">“you decide”</span> blocks,
-          <span class="font-semibold">click one wheel</span> to select it. All three wheels have the same chance of winning –
-          there is no “better” wheel.
-        </p>
-        <p>
-          Points: each <span class="font-semibold">WIN</span> is worth <span class="font-semibold">{{ WIN_POINTS }}</span> points.
-          Each <span class="font-semibold">LOSS</span> is worth <span class="font-semibold">0</span> points, but no points are deducted.
-          The points earned during these practice rounds do not count.
+          You will always see three wheels. Green is the winning colour: if after spinning, the hand is pointing to a green field, you win 50 points. Red is the losing colour: if after spinning, the hand is pointing to a red field, you win 0 points, but no points are deducted. All three wheels have the same probability of winning – there is no better wheel. In you decide blocks, click on one wheel to select it. You will now practice the selection. Note that points won in the practice round do not count.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 1">Got it</Button>
@@ -1126,8 +1116,7 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Confidence rating</h2>
         <p>
-          After each trial, rate <span class="font-semibold">how confident</span> you were about your choice.
-          Move the slider from “not confident at all” to “extremely confident”. You will do this after every trial in the task.
+          Move the slider to indicate how confident you are about winning. Move the slider from not confident at all to extremely confident.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 2">Got it</Button>
@@ -1143,30 +1132,10 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">When <span class="font-semibold">the computer decides</span></h2>
         <p>
-          Here, the <span class="font-semibold">computer has chosen one wheel for you</span>.
-          The <span class="font-semibold">pulsing wheel</span> shows which one it selected.
-          Please <span class="font-semibold">click the pulsing wheel</span> to confirm that you understand the computer’s choice.
+          In the computer decides blocks, the wheel will be chosen for you. You must click on the chosen wheel, which will be pulsing, to confirm. All three wheels again have the same probability of winning. You will now practice this block. As before, points won in the practice round do not count.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 11">Got it</Button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4) Non-agency: non-engagement note on first confidence screen -->
-    <div
-      v-if="IS_PRACTICE && isNonAgencyTutorialTrial && tutorialStep === 12 && phase === phases.CONFIDENCE"
-      class="absolute inset-0 bg-black/50 flex items-center justify-center z-20"
-    >
-      <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
-        <h2 class="text-xl font-bold">If you don&apos;t click in time</h2>
-        <p>
-          In the main task, you will have a <span class="font-semibold">short time</span> to click the pulsing wheel
-          when <span class="font-semibold">the computer decides</span>. If you do not click in time, the trial will still continue, but we may treat it as
-          <span class="font-semibold">low engagement</span> and ignore it in our analyses.
-        </p>
-        <div class="text-right">
-          <Button size="sm" @click="tutorialStep = 13">Got it</Button>
         </div>
       </div>
     </div>
