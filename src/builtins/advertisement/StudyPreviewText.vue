@@ -38,7 +38,7 @@ const props = defineProps({
         We are offering a paid research study looking at how people learn and make decisions. In this study you will
         look at various shapes and pictures and make decisions similar to a video game. You may earn points for making
         good decisions that will convert to money that we will pay you at the end of the study ({{ payrate }}). The
-        study should take about {{ estimated_time }} of your time. You'll be asked to digitally sign a constent form and
+        study should take about {{ estimated_time }} of your time. You will be asked to digitally sign a constent form and
         (optionally) provide some non-identifiable demographic information during the study. Your data will be kept
         anonymous.
       </p>

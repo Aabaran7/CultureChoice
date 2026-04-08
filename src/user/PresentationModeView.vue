@@ -172,7 +172,7 @@ function getAffiliationIndex(affiliation) {
           This is a description of this project. It was a project that took many years to set up. The purpose of this
           site is to document the project and to allow people to experience the task first hand. Presentation mode is a
           nice way to share the experiment with the world. In addition you can use presentation mode a simple
-          interface/viewer for your task. It's actually pretty fun.
+          interface/viewer for your task. It is actually pretty fun.
         </p>
         <p class="text-lg text-muted-foreground leading-relaxed mb-4">
           Maybe someday we can make this like a full featured scientific writing tool with support for math equations
