@@ -1005,7 +1005,7 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Block Complete</h2>
-          <p class="text-muted-foreground">Happy with your spinning wheel outcome?</p>
+          <p class="text-muted-foreground">Over the last four trials, how happy were you with the outcomes?</p>
         </div>
         <RatingScale
           label=""
@@ -1034,7 +1034,7 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Block Complete</h2>
-          <p class="text-muted-foreground">Happy with your spinning wheel outcome?</p>
+          <p class="text-muted-foreground">Over the last four trials, how happy were you with the outcomes?</p>
         </div>
         <RatingScale
           label=""
@@ -1064,7 +1064,7 @@ api.setAutofill(autofill)
         <div class="text-center mb-4 max-w-2xl mx-auto px-2">
           <h2 class="text-xl font-bold mb-1">Block Complete</h2>
           <p class="text-muted-foreground">
-            How much control did you feel you had over your choices in the last 4 rounds?
+            Over the last four trials, how happy were you with the control you had over your choices?
           </p>
         </div>
 
