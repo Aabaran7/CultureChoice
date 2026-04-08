@@ -586,7 +586,7 @@ api.setAutofill(autofill)
   <ConstrainedPage :responsiveUI="api.config.responsiveUI" :fluidHeight="true" class="p-4 md:p-8 relative overflow-x-hidden">
     <!-- Instructions Phase -->
     <div v-if="phase === phases.INSTRUCTIONS" class="text-center space-y-6">
-      <h1 class="text-3xl font-bold">Roulette Wheel Experiment</h1>
+      <h1 class="text-3xl font-bold">Spinning Wheel Experiment</h1>
       <div class="max-w-2xl mx-auto space-y-4">
         <p v-if="IS_PRACTICE" class="text-lg">
           Before the main task, you&apos;ll complete a short practice. The three wheels always have equal chances of winning.
@@ -1000,7 +1000,7 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Block Complete</h2>
-          <p class="text-muted-foreground">Happy with your lottery outcome?</p>
+          <p class="text-muted-foreground">Happy with your spinning wheel outcome?</p>
         </div>
         <RatingScale
           label=""
@@ -1029,7 +1029,7 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Block Complete</h2>
-          <p class="text-muted-foreground">Happy with your lottery outcome?</p>
+          <p class="text-muted-foreground">Happy with your spinning wheel outcome?</p>
         </div>
         <RatingScale
           label=""

@@ -223,12 +223,12 @@ function getAffiliationIndex(affiliation) {
 
         <Separator />
 
-        <!-- Roulette Experiment -->
+        <!-- Spinning Wheel Experiment -->
         <div>
-          <h3 class="text-xl font-semibold text-foreground mb-3">Roulette Experiment</h3>
-          <p class="text-lg text-muted-foreground mb-4">Try out the roulette experiment.</p>
+          <h3 class="text-xl font-semibold text-foreground mb-3">Spinning Wheel Experiment</h3>
+          <p class="text-lg text-muted-foreground mb-4">Try out the spinning wheel experiment.</p>
           <Button size="sm" @click="api.goToView('roulette')">
-            Roulette Experiment
+            Spinning Wheel Experiment
             <ArrowRight class="w-4 h-4 ml-2 inline" />
           </Button>
         </div>

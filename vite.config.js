@@ -16,7 +16,7 @@ import IconsResolver from 'unplugin-icons/resolver'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'fs'
 // Execute git environment generation script
-execSync('sh scripts/generate_git_env.sh', { stdio: 'inherit' })
+execSync('bash scripts/generate_git_env.sh', { stdio: 'inherit' })
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
