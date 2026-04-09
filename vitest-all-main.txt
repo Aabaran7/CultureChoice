@@ -1,0 +1,2200 @@
+  ➜  Regenerating local environment file based on git info env/.env.git.local
+
+ RUN  v3.2.4 /home/aabaran/Desktop/Culture_Choice
+
+stdout | tests/vitest/core/stores/firestore-db.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'production',
+  hasApiKey: false,
+  hasProjectId: false,
+  projectId: '(missing)',
+  hasValidFirebaseConfig: undefined
+}
+Firebase disabled or invalid config {
+  enableFirebase: true,
+  hasValidFirebaseConfig: undefined,
+  mode: 'production'
+}
+
+stderr | tests/vitest/core/stores/firestore-db.test.js
+Firebase not configured - running in offline mode
+
+ ❯ tests/vitest/core/stores/firestore-db.test.js (9 tests | 6 failed) 90ms
+   × firestore-db > anonymousAuth > should successfully authenticate anonymously 39ms
+     → expected null to deeply equal { uid: 'test-uid', …(4) }
+   ✓ firestore-db > anonymousAuth > should handle authentication failure 1ms
+   × firestore-db > createDoc > should create a new document successfully 7ms
+     → expected null to be 'test-doc-id' // Object.is equality
+   × firestore-db > loadDoc > should load an existing document for authorized user 5ms
+     → expected undefined to deeply equal { field: 'value', …(1) }
+   ✓ firestore-db > loadDoc > should return undefined for unauthorized user 1ms
+   × firestore-db > updateSubjectDataRecord > should update document successfully 16ms
+     → expected "spy" to be called at least once
+   × firestore-db > updatePrivateSubjectDataRecord > should update private document successfully 1ms
+     → expected "spy" to be called at least once
+   × firestore-db > createPrivateDoc > should create a private document successfully 7ms
+     → expected "spy" to be called at least once
+   ✓ firestore-db > fsnow > should return a Firebase timestamp 7ms
+stdout | smile/tests/vitest/core/stores/firestore-db.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'production',
+  hasApiKey: false,
+  hasProjectId: false,
+  projectId: '(missing)',
+  hasValidFirebaseConfig: undefined
+}
+Firebase disabled or invalid config {
+  enableFirebase: true,
+  hasValidFirebaseConfig: undefined,
+  mode: 'production'
+}
+
+stderr | smile/tests/vitest/core/stores/firestore-db.test.js
+Firebase not configured - running in offline mode
+
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js (9 tests | 7 failed) 43ms
+   × firestore-db > anonymousAuth > should successfully authenticate anonymously 18ms
+     → expected null to deeply equal { uid: 'test-uid', …(4) }
+   ✓ firestore-db > anonymousAuth > should handle authentication failure 1ms
+   × firestore-db > createDoc > should create a new document successfully 3ms
+     → expected null to be 'test-doc-id' // Object.is equality
+   × firestore-db > loadDoc > should load an existing document for authorized user 3ms
+     → expected undefined to deeply equal { field: 'value', …(1) }
+   ✓ firestore-db > loadDoc > should return undefined for unauthorized user 1ms
+   × firestore-db > updateSubjectDataRecord > should update document successfully 7ms
+     → expected "spy" to be called at least once
+   × firestore-db > updatePrivateSubjectDataRecord > should update private document successfully 1ms
+     → expected "spy" to be called at least once
+   × firestore-db > createPrivateDoc > should create a private document successfully 2ms
+     → expected "spy" to be called at least once
+   × firestore-db > fsnow > should return a Firebase timestamp 2ms
+     → expected "spy" to be called at least once
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should provide the expected methods
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to the next view
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to the previous view
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should execute callback function when navigating
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to a specific view with force=true by default
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to a specific view with force=false
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should lookup the next route correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should return null when looking up a non-existent route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should return null when the route has no next property
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should save data when autoSave is enabled
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should not save data when autoSave is disabled
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js (11 tests | 10 failed) 190ms
+   ✓ useTimeline composable > should provide the expected methods 53ms
+   × useTimeline composable > should navigate to the next view 30ms
+     → Cannot read properties of undefined (reading 'meta')
+   × useTimeline composable > should navigate to the previous view 19ms
+     → Cannot read properties of undefined (reading 'meta')
+   × useTimeline composable > should execute callback function when navigating 14ms
+     → Cannot read properties of undefined (reading 'meta')
+   × useTimeline composable > should navigate to a specific view with force=true by default 32ms
+     → Cannot read properties of undefined (reading 'push')
+   × useTimeline composable > should navigate to a specific view with force=false 6ms
+     → Cannot read properties of undefined (reading 'push')
+   × useTimeline composable > should lookup the next route correctly 7ms
+     → Cannot read properties of undefined (reading 'getRoutes')
+   × useTimeline composable > should return null when looking up a non-existent route 6ms
+     → Cannot read properties of undefined (reading 'getRoutes')
+   × useTimeline composable > should return null when the route has no next property 8ms
+     → Cannot read properties of undefined (reading 'getRoutes')
+   × useTimeline composable > should save data when autoSave is enabled 6ms
+     → Cannot read properties of undefined (reading 'meta')
+   × useTimeline composable > should not save data when autoSave is disabled 5ms
+     → Cannot read properties of undefined (reading 'meta')
+stdout | smile/tests/vitest/core/utils/utils.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+stdout | smile/tests/vitest/core/stepper/Stepper.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should provide the expected properties and methods
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stdout | smile/tests/vitest/core/stepper/StepperProxy.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should handle timeline methods correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should check if next and previous views are available
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+ ❯ smile/tests/vitest/core/utils/utils.test.js (4 tests | 4 failed) 37ms
+   × processQuery tests > detects when referred from prolific 29ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × processQuery tests > detects when referred from cloudresearch 3ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × processQuery tests > detects when referred from mechanical turk 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × processQuery tests > detects when referred from citizen science portal 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should get URL helpers correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.dev.test.js > useViewAPI composable in development mode > should handle keyboard navigation in development mode
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should reset app state correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should manage app components correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should manage runtime config correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should handle logging correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should provide all core API functionality plus view-specific features
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ smile/tests/vitest/core/composables/useViewAPI.dev.test.js (1 test | 1 failed) 122ms
+   × useViewAPI composable in development mode > should handle keyboard navigation in development mode 118ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+ ❯ smile/tests/vitest/core/composables/useAPI.test.js (8 tests | 3 failed) 207ms
+   × useAPI composable > should provide the expected properties and methods 85ms
+     → expected undefined to be defined
+   × useAPI composable > should handle timeline methods correctly 25ms
+     → Cannot read properties of undefined (reading 'meta')
+   × useAPI composable > should check if next and previous views are available 19ms
+     → expected undefined to be defined
+   ✓ useAPI composable > should get URL helpers correctly 8ms
+   ✓ useAPI composable > should reset app state correctly 29ms
+   ✓ useAPI composable > should manage app components correctly 7ms
+   ✓ useAPI composable > should manage runtime config correctly 12ms
+   ✓ useAPI composable > should handle logging correctly 17ms
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js (11 tests | 11 failed) 58ms
+   × StepperProxy > array-like access > should handle positive indices at depth 0 28ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > array-like access > should handle negative indices at depth 0 8ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > array-like access > should return undefined for out of bounds indices 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > array-like access > should handle string number indices 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > property access > should access properties of the target object 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > property access > should access methods of the target object 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > property access > should return undefined for non-existent properties 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > node access > should access nodes through getNode method 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > node access > should return undefined for non-existent nodes 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > edge cases > should handle empty states array 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperProxy > edge cases > should handle non-string/number properties 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ smile/tests/vitest/core/stepper/Stepper.test.js (56 tests | 55 failed | 1 skipped) 117ms
+   × Stepper test > Initialization > should create a root state with correct initial values 40ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should push new named states correctly 4ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should provide array-like access to states 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should allow iterating on the states 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should return path data from root to leaf 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should create an empty stepper with correct initial state 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should throw an error when pushing duplicate value 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should allow pushing null values 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Basic Operations > should push new auto-numbered states correctly 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Tree Consistency Validation > should correctly validate parent-child relationships 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Tree Consistency Validation > should detect incorrect parent references 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Tree Consistency Validation > should maintain correct state indices 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > Tree Consistency Validation > should maintain correct tree structure after modifications 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should append a single item 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should append multiple items 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should allow building complex tables through multiple chained append operations 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should append sequentially to the stepper when stored in a local variable 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should throw error when appending would exceed safety limit 3ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should be chainable with other methods 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > append Operations > should skip items that would create duplicate paths 0ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should create factorial combinations of columns 0ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should throw error when outer would exceed safety limit 0ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should handle three or more columns 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should handle single values by converting to arrays 0ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should handle multiple non-array values 0ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should throw error for invalid input 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should throw error for non-object input 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should throw error for empty object input 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should be chainable with other methods 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > outer Operations > should prevent duplicate paths from being added 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > forEach Operations > should execute callback for each item 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   ↓ Stepper test > forEach Operations > should allow updating items through callback
+   × Stepper test > forEach Operations > should prevent duplicate paths created by forEach transformations 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should shuffle rows with a specific seed 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should produce consistent order with same seed 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should use Math.random when no seed is provided 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should preserve all elements after shuffling 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should handle empty stepper 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should handle single element stepper 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should be chainable with other methods 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should not shuffle again if already shuffled and always is false 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should shuffle again if always is true 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > shuffle Operations > should reset shuffled state when clearSubTree is called 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should zip columns with equal lengths 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should throw error by default when columns have different lengths 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should pad with specified value when using pad method 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should handle null padValue 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should throw error when padValue is undefined 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should loop shorter columns 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should handle non-array values as single-element arrays 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should handle multiple non-array values 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should repeat last value when using last method 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should throw error for invalid method 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should throw error for invalid input 13ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should throw error when zip would exceed safety limit 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × Stepper test > zip Operations > should be chainable with other methods 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepper navigation correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepIndex and boundary conditions correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic state addition and navigation
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle timing methods correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should correctly track hierarchical indices and lengths
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should ignore keyboard navigation in production mode
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic component rendering and navigation
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle faker functions as data properties
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle autofill functionality
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepData and stepDataLeaf correctly with hierarchical structure
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: Unhandled error during execution of setup function 
+  at <MockComponent onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of component update 
+  at <RouterView> 
+  at <Anonymous ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ smile/tests/vitest/core/composables/useViewAPI.test.js (15 tests | 11 failed | 4 skipped) 263ms
+   × useViewAPI composable > should provide all core API functionality plus view-specific features 120ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle stepper navigation correctly 15ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle stepIndex and boundary conditions correctly 13ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   ↓ useViewAPI composable > should handle complex nested state construction and navigation
+   × useViewAPI composable > should handle dynamic state addition and navigation 12ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle timing methods correctly 15ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should correctly track hierarchical indices and lengths 15ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   ↓ useViewAPI composable > should handle data recording and persistence correctly
+   × useViewAPI composable > should ignore keyboard navigation in production mode 10ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle dynamic component rendering and navigation 9ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle faker functions as data properties 19ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   × useViewAPI composable > should handle autofill functionality 17ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   ↓ useViewAPI composable > should support chainable methods and async update
+   × useViewAPI composable > should handle stepData and stepDataLeaf correctly with hierarchical structure 11ms
+     → Cannot read properties of null (reading 'shapeFlag')
+     → Cannot read properties of null (reading 'shapeFlag')
+   ↓ useViewAPI composable > should persist step state across reloads
+stdout | smile/tests/vitest/core/stepper/StepperSerializer.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ❯ smile/tests/vitest/builtins/advertisement/AdvertisementView.test.js (2 tests | 2 failed) 68ms
+   × Advertisement tests > should render 54ms
+     → Cannot read properties of null (reading 'ce')
+   × Advertisement tests > should call goNextView when button is clicked 7ms
+     → Cannot read properties of null (reading 'ce')
+ ❯ smile/tests/vitest/core/stepper/StepperSerializer.test.js (11 tests | 9 failed | 2 skipped) 40ms
+   × StepperSerializer > serialization > should serialize basic data types 27ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   ↓ StepperSerializer > serialization > should handle faker functions
+   × StepperSerializer > serialization > should handle Vue components 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > serialization > should skip non-serializable data types 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > serialization > should serialize nested stepper structure 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > deserialization > should deserialize basic data types 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   ↓ StepperSerializer > deserialization > should reconstruct faker functions
+   × StepperSerializer > deserialization > should handle Vue components 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > deserialization > should handle nested stepper structure 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > deserialization > should throw error for invalid data 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × StepperSerializer > deserialization > should throw error for invalid field types 2ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ smile/tests/vitest/core/composables/useStepper.test.js (5 tests | 5 failed) 35ms
+   × useStepper composable > basic functionality > should create a new stepper instance when none exists 21ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × useStepper composable > basic functionality > should reuse existing stepper instance when revisiting a view 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × useStepper composable > serialized state handling > should load stepper from serialized state 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × useStepper composable > serialized state handling > should create new stepper when serialized state is invalid 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+   × useStepper composable > serialized state handling > should preserve stepper state across route changes 1ms
+     → [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ✓ tests/vitest/core/composables/useStepper.test.js (5 tests) 271ms
+stdout | tests/vitest/core/timeline/Timeline.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/stepper/StepState.test.js (114 tests | 2 skipped) 83ms
+ ✓ tests/vitest/core/composables/useViewAPI.test.js (15 tests | 4 skipped) 1229ms
+ ✓ tests/vitest/core/composables/useAPI.test.js (8 tests) 199ms
+ ❯ smile/tests/vitest/core/router.test.js (36 tests | 30 failed) 1125ms
+   ✓ useRouter methods > Generic virtual browser tests (persists local storage) > localstorage is modified by writing to it 4ms
+   ✓ useRouter methods > Generic virtual browser tests (persists local storage) > localstorage survives between tests 5ms
+   ✓ useRouter methods > Generic virtual browser tests (persists local storage) > there should be no smilestore before the app created 1ms
+   × useRouter methods > Generic virtual browser tests (persists local storage) > there should be smilestore state after the app started 183ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Generic virtual browser tests (persists local storage) > there should be no localstorage if it is reset 60ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Generic virtual browser tests (persists local storage) > should render welcome_anonymous when accessing / 20ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic router functions > should render router view 35ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic router functions > should create a router with the correct routes 35ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic router functions > should navigate between routes 21ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic navigation tests > should render welcome_referred when accessing a prolific route 20ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic navigation tests > should render welcome_referred when accessing a cloudresearch route 21ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic navigation tests > should render welcome_referred when accessing a mturk route 25ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic navigation tests > should render welcome_referred when accessing a citizen science route 31ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Basic navigation tests > should navigate through the createTestTimeline sequential timeline 62ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Behavior with different modes > should have landing route in production mode 51ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Behavior with different modes > should have recruit route in development mode 32ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Behavior with different modes > should have presentation_home route in presentation mode 23ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Side effects of navigation > should set isConsent and isKnownUser when leaving /consent 30ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Side effects of navigation > should set isDone when leaving /feedback 22ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Side effects of navigation > should reset app when navigating to thanks 23ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Side effects of navigation > should not reset app when navigating to thanks 2 29ms
+     → Cannot read properties of null (reading 'ce')
+   ✓ useRouter methods > Side effects of navigation > should set withdraw when the user has withdrawn 4ms
+   ✓ useRouter methods > Side effects of navigation > should allow repeats if app has been reset 1ms
+   ✓ useRouter methods > Side effects of navigation > should not allow repeats if app has not been reset 1ms
+   × useRouter methods > Advanced routerguard logic > show allow navigation to routes with allowAlways=true 37ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should set user as consented when navigating from a route with setConsented=true 52ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should mark user as done when navigating from a route with setDone=true 27ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect unknown users to welcome_anonymous 27ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should allow known users to navigate to their last route 18ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect known users trying to access unauthorized routes back to their last route in production 22ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect unconsented users back to last route in production 19ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect unconsented users back to last route in production 19ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect known users trying to access unauthorized routes back to their last route in production 41ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should redirect to withdraw page if user has withdrawn 31ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Advanced routerguard logic > should allow navigation to withdraw page if user has withdrawn 66ms
+     → Cannot read properties of null (reading 'ce')
+   × useRouter methods > Dev mode logic > should allow known users trying to access any route in dev mode 18ms
+     → Cannot read properties of null (reading 'ce')
+stdout | smile/tests/vitest/core/timeline/Timeline.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/builtins/advertisement/AdvertisementView.test.js (2 tests) 416ms
+   ✓ Advertisement tests > should render  377ms
+ ✓ tests/vitest/core/utils/randomization.test.js (5 tests) 3001ms
+   ✓ Randomization tests > should shuffle arrays  791ms
+   ✓ Randomization tests > should sample without replacement  861ms
+   ✓ Randomization tests > should sample with replacement  1333ms
+ ✓ smile/tests/vitest/core/utils/randomization.test.js (5 tests) 3062ms
+   ✓ Randomization tests > should shuffle arrays  812ms
+   ✓ Randomization tests > should sample without replacement  839ms
+   ✓ Randomization tests > should sample with replacement  1398ms
+ ✓ tests/vitest/core/timeline/Timeline.test.js (18 tests) 439ms
+stdout | tests/vitest/core/stepper/Stepper.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/stepper/Stepper.test.js (56 tests | 1 skipped) 213ms
+ ✓ smile/tests/vitest/core/stepper/StepState.test.js (114 tests | 2 skipped) 90ms
+ ✓ tests/vitest/core/composables/useViewAPI.dev.test.js (1 test) 210ms
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should be able to create a timeline
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should be able to add a route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should throw error on duplicate path
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should throw error on duplicate name
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should add a sequential route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should add a nonsequential route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should leave next and prev undefined but meta defined if a sequential route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should leave next or prev undefined if meta is configured for the other
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+ ✓ tests/vitest/core/composables/useTimeline.test.js (11 tests) 147ms
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should raise an error if a nonsequential route has prev/next defined
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should add a nonsequential and sequential route
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should not allow the same sequential route to be registered twice
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should not allow the same non-sequential route to be registered twice
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > should not allow the same route to be registered twice
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > cannot add a timeline to a timeline
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > build method should correctly configure a doubly linked list
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > build method should handle single item timeline correctly
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > build method should configure a loop
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/timeline/Timeline.test.js > Timeline tests > build method should allow complex routes, disconnect sequences
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+ ✓ smile/tests/vitest/core/timeline/Timeline.test.js (18 tests) 255ms
+stdout | tests/vitest/core/utils/utils.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/utils/utils.test.js (4 tests) 115ms
+stdout | tests/vitest/core/stepper/StepperSerializer.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/stepper/StepperSerializer.test.js (11 tests | 2 skipped) 56ms
+stdout | tests/vitest/core/stepper/StepperProxy.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/stepper/StepperProxy.test.js (11 tests) 34ms
+stdout | tests/vitest/core/seed.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+ ✓ tests/vitest/core/seed.test.js (3 tests) 49ms
+stdout | smile/tests/vitest/core/seed.test.js
+FIREBASE CONFIG CHECK {
+  mode: 'test',
+  hasApiKey: true,
+  hasProjectId: true,
+  projectId: 'culturechoice-478d4',
+  hasValidFirebaseConfig: true
+}
+Firebase initialized successfully
+
+stderr | smile/tests/vitest/core/seed.test.js > Seed tests > should return true
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/seed.test.js > Seed tests > should save automatic seed to smilestore.browserPersisted.seedID
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+stderr | smile/tests/vitest/core/seed.test.js > Seed tests > should reproduce same random number when seed is reset
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+[Vue warn]: injection "Symbol(route location)" not found.
+[Vue warn]: injection "Symbol(router)" not found.
+
+ ✓ smile/tests/vitest/core/seed.test.js (3 tests) 66ms
+ ✓ tests/vitest/core/router.test.js (36 tests) 4609ms
+   ✓ useRouter methods > Generic virtual browser tests (persists local storage) > there should be smilestore state after the app started  321ms
+   ✓ useRouter methods > Basic router functions > should navigate between routes  320ms
+   ✓ useRouter methods > Basic navigation tests > should navigate through the createTestTimeline sequential timeline  440ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 154 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > anonymousAuth > should successfully authenticate anonymously
+AssertionError: expected null to deeply equal { uid: 'test-uid', …(4) }
+
+- Expected: 
+{
+  "emailVerified": false,
+  "isAnonymous": true,
+  "metadata": {},
+  "providerData": [],
+  "uid": "test-uid",
+}
+
++ Received: 
+null
+
+ ❯ tests/vitest/core/stores/firestore-db.test.js:97:22
+     95| 
+     96|       const result = await anonymousAuth()
+     97|       expect(result).toEqual(mockUser)
+       |                      ^
+     98|       expect(signInAnonymously).toHaveBeenCalled()
+     99|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/166]⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > createDoc > should create a new document successfully
+AssertionError: expected null to be 'test-doc-id' // Object.is equality
+
+- Expected: 
+"test-doc-id"
+
++ Received: 
+null
+
+ ❯ tests/vitest/core/stores/firestore-db.test.js:152:22
+    150|       const result = await createDoc(mockData)
+    151| 
+    152|       expect(result).toBe(mockDocId)
+       |                      ^
+    153|       expect(addDoc).toHaveBeenCalled()
+    154|       expect(updateDoc).toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/166]⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > loadDoc > should load an existing document for authorized user
+AssertionError: expected undefined to deeply equal { field: 'value', …(1) }
+
+- Expected: 
+{
+  "field": "value",
+  "firebaseAnonAuthID": "test-uid",
+}
+
++ Received: 
+undefined
+
+ ❯ tests/vitest/core/stores/firestore-db.test.js:197:22
+    195| 
+    196|       const result = await loadDoc('test-doc-id')
+    197|       expect(result).toEqual(mockData)
+       |                      ^
+    198|     })
+    199| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/166]⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > updateSubjectDataRecord > should update document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ tests/vitest/core/stores/firestore-db.test.js:246:22
+    244|       const mockData = { field: 'value' }
+    245|       await updateSubjectDataRecord(mockData, 'test-doc-id')
+    246|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    247|     })
+    248|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/166]⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > updatePrivateSubjectDataRecord > should update private document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ tests/vitest/core/stores/firestore-db.test.js:254:22
+    252|       const mockData = { field: 'value' }
+    253|       await updatePrivateSubjectDataRecord(mockData, 'test-doc-id')
+    254|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    255|     })
+    256|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/166]⎯
+
+ FAIL  tests/vitest/core/stores/firestore-db.test.js > firestore-db > createPrivateDoc > should create a private document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ tests/vitest/core/stores/firestore-db.test.js:278:22
+    276| 
+    277|       const result = await createPrivateDoc(mockData, 'test-doc-id')
+    278|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    279|       expect(result).toBeDefined()
+    280|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/166]⎯
+
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Generic virtual browser tests (persists local storage) > there should be smilestore state after the app started
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Generic virtual browser tests (persists local storage) > there should be no localstorage if it is reset
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Generic virtual browser tests (persists local storage) > should render welcome_anonymous when accessing /
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic router functions > should render router view
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic router functions > should create a router with the correct routes
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic router functions > should navigate between routes
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic navigation tests > should render welcome_referred when accessing a prolific route
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic navigation tests > should render welcome_referred when accessing a cloudresearch route
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic navigation tests > should render welcome_referred when accessing a mturk route
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic navigation tests > should render welcome_referred when accessing a citizen science route
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Basic navigation tests > should navigate through the createTestTimeline sequential timeline
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Behavior with different modes > should have landing route in production mode
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Behavior with different modes > should have recruit route in development mode
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Behavior with different modes > should have presentation_home route in presentation mode
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Side effects of navigation > should set isConsent and isKnownUser when leaving /consent
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Side effects of navigation > should set isDone when leaving /feedback
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Side effects of navigation > should reset app when navigating to thanks
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Side effects of navigation > should not reset app when navigating to thanks 2
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > show allow navigation to routes with allowAlways=true
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should set user as consented when navigating from a route with setConsented=true
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should mark user as done when navigating from a route with setDone=true
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect unknown users to welcome_anonymous
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should allow known users to navigate to their last route
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect known users trying to access unauthorized routes back to their last route in production
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect unconsented users back to last route in production
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect unconsented users back to last route in production
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect known users trying to access unauthorized routes back to their last route in production
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should redirect to withdraw page if user has withdrawn
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Advanced routerguard logic > should allow navigation to withdraw page if user has withdrawn
+ FAIL  smile/tests/vitest/core/router.test.js > useRouter methods > Dev mode logic > should allow known users trying to access any route in dev mode
+TypeError: Cannot read properties of null (reading 'ce')
+ ❯ renderSlot node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:2966:32
+ ❯ src/uikit/components/ui/button/Button.vue:22:5
+     20|     :class="cn(buttonVariants({ variant, size }), props.class)"
+     21|   >
+     22|     <slot />
+       |     ^
+     23|   </Primitive>
+     24| </template>
+ ❯ normalizeChildren node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:7654:34
+ ❯ createBaseVNode node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:7459:5
+ ❯ _createVNode node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:7536:10
+ ❯ createVNodeWithArgsTransform node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:7413:10
+ ❯ h node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8173:12
+ ❯ Proxy.h.default node_modules/reka-ui/src/Primitive/Primitive.ts:62:20
+ ❯ renderComponentRoot smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6500:16
+ ❯ ReactiveEffect.componentUpdateFn [as fn] smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5291:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should provide the expected properties and methods
+AssertionError: expected undefined to be defined
+ ❯ smile/tests/vitest/core/composables/useAPI.test.js:124:23
+    122| 
+    123|     // Check router related methods
+    124|     expect(api.route).toBeDefined()
+       |                       ^
+    125|     expect(api.router).toBeDefined()
+    126|     expect(api.goNextView).toBeInstanceOf(Function)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should handle timeline methods correctly
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ nextView src/core/composables/useTimeline.js:69:15
+     67|    */
+     68|   const nextView = () => {
+     69|     if (route.meta.next) {
+       |               ^
+     70|       return { name: route.meta.next, query: route.query }
+     71|     }
+ ❯ Object.goNextView src/core/composables/useTimeline.js:128:16
+ ❯ Proxy.goNextView src/core/composables/useAPI.js:115:19
+ ❯ smile/tests/vitest/core/composables/useAPI.test.js:219:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useAPI.test.js > useAPI composable > should check if next and previous views are available
+AssertionError: expected undefined to be defined
+ ❯ smile/tests/vitest/core/composables/useAPI.test.js:239:49
+    237|     expect(router.currentRoute.value.meta).toBeDefined()
+    238|     expect(router.currentRoute.value.meta.next).toBeDefined()
+    239|     expect(router.currentRoute.value.meta.prev).toBeDefined()
+       |                                                 ^
+    240|     expect(router.currentRoute.value.meta.sequential).toBeDefined()
+    241| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useStepper.test.js > useStepper composable > basic functionality > should create a new stepper instance when none exists
+ FAIL  smile/tests/vitest/core/composables/useStepper.test.js > useStepper composable > basic functionality > should reuse existing stepper instance when revisiting a view
+ FAIL  smile/tests/vitest/core/composables/useStepper.test.js > useStepper composable > serialized state handling > should load stepper from serialized state
+ FAIL  smile/tests/vitest/core/composables/useStepper.test.js > useStepper composable > serialized state handling > should create new stepper when serialized state is invalid
+ FAIL  smile/tests/vitest/core/composables/useStepper.test.js > useStepper composable > serialized state handling > should preserve stepper state across route changes
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ Module.useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/composables/useStepper.test.js:256:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to the next view
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ nextView src/core/composables/useTimeline.js:69:15
+     67|    */
+     68|   const nextView = () => {
+     69|     if (route.meta.next) {
+       |               ^
+     70|       return { name: route.meta.next, query: route.query }
+     71|     }
+ ❯ Object.goNextView src/core/composables/useTimeline.js:128:16
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:130:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to the previous view
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ prevView src/core/composables/useTimeline.js:80:15
+     78|    */
+     79|   const prevView = () => {
+     80|     if (route.meta.prev) {
+       |               ^
+     81|       return { name: route.meta.prev, query: route.query }
+     82|     }
+ ❯ Object.goPrevView src/core/composables/useTimeline.js:137:16
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:146:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should execute callback function when navigating
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ nextView src/core/composables/useTimeline.js:69:15
+     67|    */
+     68|   const nextView = () => {
+     69|     if (route.meta.next) {
+       |               ^
+     70|       return { name: route.meta.next, query: route.query }
+     71|     }
+ ❯ Object.goNextView src/core/composables/useTimeline.js:128:16
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:161:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to a specific view with force=true by default
+TypeError: Cannot read properties of undefined (reading 'push')
+ ❯ Object.goToView src/core/composables/useTimeline.js:99:20
+     97|     if (force) {
+     98|       smilestore.browserEphemeral.forceNavigate = true
+     99|       await router.push({ name: view })
+       |                    ^
+    100|       smilestore.browserEphemeral.forceNavigate = false
+    101|     } else {
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:170:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should navigate to a specific view with force=false
+TypeError: Cannot read properties of undefined (reading 'push')
+ ❯ Object.goToView src/core/composables/useTimeline.js:102:20
+    100|       smilestore.browserEphemeral.forceNavigate = false
+    101|     } else {
+    102|       await router.push({ name: view })
+       |                    ^
+    103|     }
+    104|   }
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:180:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should lookup the next route correctly
+TypeError: Cannot read properties of undefined (reading 'getRoutes')
+ ❯ Object.lookupNext src/core/composables/useTimeline.js:45:27
+     43|   const lookupNext = (routeName) => {
+     44|     // Get all routes from the router
+     45|     const routes = router.getRoutes()
+       |                           ^
+     46| 
+     47|     // Find the specified route
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:189:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should return null when looking up a non-existent route
+TypeError: Cannot read properties of undefined (reading 'getRoutes')
+ ❯ Object.lookupNext src/core/composables/useTimeline.js:45:27
+     43|   const lookupNext = (routeName) => {
+     44|     // Get all routes from the router
+     45|     const routes = router.getRoutes()
+       |                           ^
+     46| 
+     47|     // Find the specified route
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:200:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should return null when the route has no next property
+TypeError: Cannot read properties of undefined (reading 'getRoutes')
+ ❯ Object.lookupNext src/core/composables/useTimeline.js:45:27
+     43|   const lookupNext = (routeName) => {
+     44|     // Get all routes from the router
+     45|     const routes = router.getRoutes()
+       |                           ^
+     46| 
+     47|     // Find the specified route
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:208:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should save data when autoSave is enabled
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ nextView src/core/composables/useTimeline.js:69:15
+     67|    */
+     68|   const nextView = () => {
+     69|     if (route.meta.next) {
+       |               ^
+     70|       return { name: route.meta.next, query: route.query }
+     71|     }
+ ❯ Object.goNextView src/core/composables/useTimeline.js:128:16
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:221:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useTimeline.test.js > useTimeline composable > should not save data when autoSave is disabled
+TypeError: Cannot read properties of undefined (reading 'meta')
+ ❯ nextView src/core/composables/useTimeline.js:69:15
+     67|    */
+     68|   const nextView = () => {
+     69|     if (route.meta.next) {
+       |               ^
+     70|       return { name: route.meta.next, query: route.query }
+     71|     }
+ ❯ Object.goNextView src/core/composables/useTimeline.js:128:16
+ ❯ smile/tests/vitest/core/composables/useTimeline.test.js:235:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/166]⎯
+
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.dev.test.js > useViewAPI composable in development mode > should handle keyboard navigation in development mode
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.dev.test.js > useViewAPI composable in development mode > should handle keyboard navigation in development mode
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should provide all core API functionality plus view-specific features
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should provide all core API functionality plus view-specific features
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepper navigation correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepper navigation correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepIndex and boundary conditions correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepIndex and boundary conditions correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic state addition and navigation
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic state addition and navigation
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle timing methods correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle timing methods correctly
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should correctly track hierarchical indices and lengths
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should correctly track hierarchical indices and lengths
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should ignore keyboard navigation in production mode
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should ignore keyboard navigation in production mode
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic component rendering and navigation
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle dynamic component rendering and navigation
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle faker functions as data properties
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle faker functions as data properties
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle autofill functionality
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle autofill functionality
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepData and stepDataLeaf correctly with hierarchical structure
+ FAIL  smile/tests/vitest/core/composables/useViewAPI.test.js > useViewAPI composable > should handle stepData and stepDataLeaf correctly with hierarchical structure
+TypeError: Cannot read properties of null (reading 'shapeFlag')
+ ❯ getRootNodes smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7457:15
+    7455| 
+    7456| function getRootNodes(vnode) {
+    7457|     if (vnode.shapeFlag & 1 /* ShapeFlags.ELEMENT */) {
+       |               ^
+    7458|         return [vnode.el];
+    7459|     }
+ ❯ getRootNodes smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7462:16
+ ❯ VueWrapper.getRootNodes smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7679:16
+ ❯ VueWrapper.attachNativeEventListener smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7710:33
+ ❯ new VueWrapper smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7645:15
+ ❯ Object.<anonymous> smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7795:79
+ ❯ createVueWrapper smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:1623:45
+ ❯ smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7229:19
+ ❯ VueWrapper.BaseWrapper.findAllComponents smile/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7227:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/166]⎯
+
+ FAIL  smile/tests/vitest/builtins/advertisement/AdvertisementView.test.js > Advertisement tests > should render
+ FAIL  smile/tests/vitest/builtins/advertisement/AdvertisementView.test.js > Advertisement tests > should call goNextView when button is clicked
+TypeError: Cannot read properties of null (reading 'ce')
+ ❯ renderSlot node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:2966:32
+ ❯ Proxy._sfc_render src/uikit/layouts/ConstrainedTaskWindow.vue:71:7
+     69|   <div class="flex justify-center mt-5">
+     70|     <div :class="containerClasses" :style="containerStyle">
+     71|       <slot />
+       |       ^
+     72|     </div>
+     73|   </div>
+ ❯ renderComponentRoot smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6500:16
+ ❯ ReactiveEffect.componentUpdateFn [as fn] smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5291:46
+ ❯ ReactiveEffect.run smile/node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ setupRenderEffect smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5426:5
+ ❯ mountComponent smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5200:7
+ ❯ processComponent smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5153:9
+ ❯ patch smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4680:11
+ ❯ mountChildren smile/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4914:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Initialization > should create a root state with correct initial values
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should push new named states correctly
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should provide array-like access to states
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should allow iterating on the states
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should return path data from root to leaf
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should create an empty stepper with correct initial state
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should throw an error when pushing duplicate value
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should allow pushing null values
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Basic Operations > should push new auto-numbered states correctly
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Tree Consistency Validation > should correctly validate parent-child relationships
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Tree Consistency Validation > should detect incorrect parent references
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Tree Consistency Validation > should maintain correct state indices
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > Tree Consistency Validation > should maintain correct tree structure after modifications
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should append a single item
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should append multiple items
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should allow building complex tables through multiple chained append operations
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should append sequentially to the stepper when stored in a local variable
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should throw error when appending would exceed safety limit
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should be chainable with other methods
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > append Operations > should skip items that would create duplicate paths
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should create factorial combinations of columns
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should throw error when outer would exceed safety limit
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should handle three or more columns
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should handle single values by converting to arrays
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should handle multiple non-array values
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should throw error for invalid input
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should throw error for non-object input
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should throw error for empty object input
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should be chainable with other methods
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > outer Operations > should prevent duplicate paths from being added
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > forEach Operations > should execute callback for each item
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > forEach Operations > should prevent duplicate paths created by forEach transformations
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should shuffle rows with a specific seed
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should produce consistent order with same seed
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should use Math.random when no seed is provided
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should preserve all elements after shuffling
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should handle empty stepper
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should handle single element stepper
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should be chainable with other methods
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should not shuffle again if already shuffled and always is false
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should shuffle again if always is true
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > shuffle Operations > should reset shuffled state when clearSubTree is called
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should zip columns with equal lengths
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should throw error by default when columns have different lengths
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should pad with specified value when using pad method
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should handle null padValue
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should throw error when padValue is undefined
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should loop shorter columns
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should handle non-array values as single-element arrays
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should handle multiple non-array values
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should repeat last value when using last method
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should throw error for invalid method
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should throw error for invalid input
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should throw error when zip would exceed safety limit
+ FAIL  smile/tests/vitest/core/stepper/Stepper.test.js > Stepper test > zip Operations > should be chainable with other methods
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/Stepper.test.js:16:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > array-like access > should handle positive indices at depth 0
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > array-like access > should handle negative indices at depth 0
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > array-like access > should return undefined for out of bounds indices
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > array-like access > should handle string number indices
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js:36:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > property access > should access properties of the target object
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > property access > should access methods of the target object
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > property access > should return undefined for non-existent properties
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js:75:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > node access > should access nodes through getNode method
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > node access > should return undefined for non-existent nodes
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js:100:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > edge cases > should handle empty states array
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js:118:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperProxy.test.js > StepperProxy > edge cases > should handle non-string/number properties
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ new Stepper src/core/stepper/Stepper.js:44:23
+ ❯ smile/tests/vitest/core/stepper/StepperProxy.test.js:124:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/166]⎯
+
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > serialization > should serialize basic data types
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > serialization > should handle Vue components
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > serialization > should skip non-serializable data types
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > serialization > should serialize nested stepper structure
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > deserialization > should deserialize basic data types
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > deserialization > should handle Vue components
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > deserialization > should handle nested stepper structure
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > deserialization > should throw error for invalid data
+ FAIL  smile/tests/vitest/core/stepper/StepperSerializer.test.js > StepperSerializer > deserialization > should throw error for invalid field types
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/stepper/StepperSerializer.test.js:20:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > anonymousAuth > should successfully authenticate anonymously
+AssertionError: expected null to deeply equal { uid: 'test-uid', …(4) }
+
+- Expected: 
+{
+  "emailVerified": false,
+  "isAnonymous": true,
+  "metadata": {},
+  "providerData": [],
+  "uid": "test-uid",
+}
+
++ Received: 
+null
+
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:97:22
+     95| 
+     96|       const result = await anonymousAuth()
+     97|       expect(result).toEqual(mockUser)
+       |                      ^
+     98|       expect(signInAnonymously).toHaveBeenCalled()
+     99|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > createDoc > should create a new document successfully
+AssertionError: expected null to be 'test-doc-id' // Object.is equality
+
+- Expected: 
+"test-doc-id"
+
++ Received: 
+null
+
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:152:22
+    150|       const result = await createDoc(mockData)
+    151| 
+    152|       expect(result).toBe(mockDocId)
+       |                      ^
+    153|       expect(addDoc).toHaveBeenCalled()
+    154|       expect(updateDoc).toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > loadDoc > should load an existing document for authorized user
+AssertionError: expected undefined to deeply equal { field: 'value', …(1) }
+
+- Expected: 
+{
+  "field": "value",
+  "firebaseAnonAuthID": "test-uid",
+}
+
++ Received: 
+undefined
+
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:197:22
+    195| 
+    196|       const result = await loadDoc('test-doc-id')
+    197|       expect(result).toEqual(mockData)
+       |                      ^
+    198|     })
+    199| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > updateSubjectDataRecord > should update document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:246:22
+    244|       const mockData = { field: 'value' }
+    245|       await updateSubjectDataRecord(mockData, 'test-doc-id')
+    246|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    247|     })
+    248|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > updatePrivateSubjectDataRecord > should update private document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:254:22
+    252|       const mockData = { field: 'value' }
+    253|       await updatePrivateSubjectDataRecord(mockData, 'test-doc-id')
+    254|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    255|     })
+    256|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > createPrivateDoc > should create a private document successfully
+AssertionError: expected "spy" to be called at least once
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:278:22
+    276| 
+    277|       const result = await createPrivateDoc(mockData, 'test-doc-id')
+    278|       expect(setDoc).toHaveBeenCalled()
+       |                      ^
+    279|       expect(result).toBeDefined()
+    280|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/166]⎯
+
+ FAIL  smile/tests/vitest/core/stores/firestore-db.test.js > firestore-db > fsnow > should return a Firebase timestamp
+AssertionError: expected "spy" to be called at least once
+ ❯ smile/tests/vitest/core/stores/firestore-db.test.js:286:29
+    284|     it('should return a Firebase timestamp', () => {
+    285|       const timestamp = fsnow()
+    286|       expect(Timestamp.now).toHaveBeenCalled()
+       |                             ^
+    287|       expect(timestamp).toEqual({ seconds: 1234567890, nanoseconds: 12…
+    288|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/166]⎯
+
+ FAIL  smile/tests/vitest/core/utils/utils.test.js > processQuery tests > detects when referred from prolific
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/utils/utils.test.js:15:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/166]⎯
+
+ FAIL  smile/tests/vitest/core/utils/utils.test.js > processQuery tests > detects when referred from cloudresearch
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/utils/utils.test.js:34:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/166]⎯
+
+ FAIL  smile/tests/vitest/core/utils/utils.test.js > processQuery tests > detects when referred from mechanical turk
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/utils/utils.test.js:53:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/166]⎯
+
+ FAIL  smile/tests/vitest/core/utils/utils.test.js > processQuery tests > detects when referred from citizen science portal
+Error: [🍍]: "getActivePinia()" was called but there was no active Pinia. Are you trying to use a store before calling "app.use(pinia)"?
+See https://pinia.vuejs.org/core-concepts/outside-component-usage.html for help.
+This will fail in production.
+ ❯ useStore node_modules/pinia/dist/pinia.mjs:1735:19
+    1733|             setActivePinia(pinia);
+    1734|         if ((process.env.NODE_ENV !== 'production') && !activePinia) {
+    1735|             throw new Error(`[🍍]: "getActivePinia()" was called but t…
+       |                   ^
+    1736|                 `See https://pinia.vuejs.org/core-concepts/outside-com…
+    1737|                 `This will fail in production.`);
+ ❯ smile/tests/vitest/core/utils/utils.test.js:72:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/166]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 13 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'push')
+ ❯ Proxy.goToView src/core/composables/useAPI.js:147:25
+    145|     if (force) {
+    146|       this.store.browserEphemeral.forceNavigate = true
+    147|       await this.router.push({ name: view })
+       |                         ^
+    148|       this.store.browserEphemeral.forceNavigate = false
+    149|     } else {
+ ❯ smile/tests/vitest/core/composables/useAPI.test.js:233:9
+ ❯ node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+ ❯ node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+ ❯ node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+ ❯ runWithTimeout node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10
+ ❯ runTest node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12
+ ❯ runSuite node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8
+ ❯ runSuite node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8
+
+This error originated in "smile/tests/vitest/core/composables/useAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should check if next and previous views are available". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.dev.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle keyboard navigation in development mode". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should provide all core API functionality plus view-specific features". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle stepper navigation correctly". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle stepIndex and boundary conditions correctly". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle dynamic state addition and navigation". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle timing methods correctly". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should correctly track hierarchical indices and lengths". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should ignore keyboard navigation in production mode". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle dynamic component rendering and navigation". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle faker functions as data properties". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle autofill functionality". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ ComputedRefImpl.fn src/core/composables/useViewAPI.js:40:46
+     38|     this._page = computed(() => this._route.name)
+     39|     this._stepper = computed(() => {
+     40|       const stepper = useStepper(this._route.name, this.update)
+       |                                              ^
+     41|       stepper.setOnModify(() => this.updateStepper())
+     42|       return stepper
+ ❯ refreshComputed node_modules/@vue/reactivity/dist/reactivity.cjs.js:395:28
+ ❯ ComputedRefImpl.get value [as value] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1642:5
+ ❯ getter node_modules/@vue/reactivity/dist/reactivity.cjs.js:1740:27
+ ❯ ReactiveEffect.getter [as fn] node_modules/@vue/reactivity/dist/reactivity.cjs.js:1788:29
+ ❯ ReactiveEffect.run node_modules/@vue/reactivity/dist/reactivity.cjs.js:241:19
+ ❯ job node_modules/@vue/reactivity/dist/reactivity.cjs.js:1810:31
+ ❯ Object.watch node_modules/@vue/reactivity/dist/reactivity.cjs.js:1860:7
+ ❯ doWatch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6219:34
+ ❯ watch node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6152:10
+
+This error originated in "smile/tests/vitest/core/composables/useViewAPI.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "should handle stepData and stepDataLeaf correctly with hierarchical structure". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  13 failed | 19 passed (32)
+      Tests  154 failed | 446 passed | 18 skipped (618)
+     Errors  13 errors
+   Start at  18:36:36
+   Duration  11.86s (transform 4.51s, setup 0ms, collect 45.62s, tests 16.94s, environment 26.01s, prepare 8.79s)
+

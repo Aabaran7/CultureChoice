@@ -62,9 +62,8 @@ const animationsEnabled = ref(true)
 const wheelSize = ref(128)
 const isWheelSpinning = computed(() => animationsEnabled.value && !spinComplete.value)
 const containerEl = ref(null)
-const currentMiniBlock = ref(0) // 0..(CONFIG.numMiniBlocks-1)
-const currentSubBlock = ref('agency') // 'agency' | 'noAgency'
-const currentTrialInSubBlock = ref(0) // 0..3
+const currentBlockIndex = ref(0) // 0..(blocks.length-1)
+const currentTrialInBlock = ref(0) // 0..3
 const selectedWheel = ref(null)
 const computerSelectedWheel = ref(null)
 const confidenceRating = ref(null)
@@ -74,7 +73,7 @@ const controlRating = ref(null) // 0 = no control, 50 = neutral, 100 = complete 
 const isApproved = ref(null)
 const results = ref([])
 const spinComplete = ref(false)
-const totalMiniBlocks = ref(CONFIG.numMiniBlocks)
+const totalBlocks = ref(0)
 const ackTimeoutId = ref(null)
 // For non-agency trials: true if participant clicked the pulsing wheel in time, false if timeout
 const computerChoiceAcknowledged = ref(false)
@@ -93,28 +92,29 @@ const trialPoints = ref(0)
 const tutorialStep = ref(IS_PRACTICE ? 0 : -1)
 
 // Computed properties
-const totalTrials = computed(() => CONFIG.numMiniBlocks * 8)
+const totalTrials = computed(() => api.persist.blocks.length * 4)
+const currentBlock = computed(() => api.persist.blocks[currentBlockIndex.value])
+const currentSubBlock = computed(() => currentBlock.value?.blockType)
 const currentTrialData = computed(() => {
-  const mbData = api.persist.trialsByMiniBlock[currentMiniBlock.value]
-  const blockTrials = currentSubBlock.value === 'agency' ? mbData.agencyBlock : mbData.noAgencyBlock
-  return blockTrials[currentTrialInSubBlock.value]
+  const block = currentBlock.value
+  return block?.trials?.[currentTrialInBlock.value]
 })
-const completedTrialsCount = computed(() => currentMiniBlock.value * 8 + (currentSubBlock.value === 'noAgency' ? 4 : 0) + currentTrialInSubBlock.value)
+const completedTrialsCount = computed(() => currentBlockIndex.value * 4 + currentTrialInBlock.value)
 const progress = computed(() => ((completedTrialsCount.value + 1) / totalTrials.value) * 100)
-const isComplete = computed(() => currentMiniBlock.value >= CONFIG.numMiniBlocks)
+const isComplete = computed(() => currentBlockIndex.value >= api.persist.blocks.length)
 
 const isAgencyTutorialTrial = computed(() =>
   IS_PRACTICE &&
-  currentMiniBlock.value === 0 &&
-  currentSubBlock.value === 'agency' &&
-  currentTrialInSubBlock.value === 0,
+  currentBlockIndex.value === 0 &&
+  currentBlock.value?.blockType === 'agency' &&
+  currentTrialInBlock.value === 0,
 )
 
 const isNonAgencyTutorialTrial = computed(() =>
   IS_PRACTICE &&
-  currentMiniBlock.value === 0 &&
-  currentSubBlock.value === 'noAgency' &&
-  currentTrialInSubBlock.value === 0,
+  currentBlockIndex.value === 2 &&
+  currentBlock.value?.blockType === 'noAgency' &&
+  currentTrialInBlock.value === 0,
 )
 
 const displayTotalPoints = computed(() => totalPoints.value + (spinComplete.value ? trialPoints.value : 0))
@@ -127,8 +127,7 @@ const wheelCornerIds = ref([0, 1, 2])
 
 const absoluteTrialNumber = computed(() => {
   // Trial numbering starts at 1 for the first trial of the task.
-  const offsetInSubBlock = currentSubBlock.value === 'noAgency' ? 4 : 0
-  return currentMiniBlock.value * 8 + offsetInSubBlock + currentTrialInSubBlock.value + 1
+  return completedTrialsCount.value + 1
 })
 
 // Post-block question order counterbalancing:
@@ -140,9 +139,7 @@ const absoluteTrialNumber = computed(() => {
 // Even index  -> happy first, control second
 // Odd index   -> control first, happy second
 const postBlockIndex = computed(() => {
-  // currentMiniBlock is 0-based, each mini-block has 2 post-blocks (agency then no-agency)
-  const subBlockOffset = currentSubBlock.value === 'agency' ? 0 : 1
-  return currentMiniBlock.value * 2 + subBlockOffset
+  return currentBlockIndex.value
 })
 const isHappyFirstForCurrentPostBlock = computed(() => postBlockIndex.value % 2 === 0)
 
@@ -173,18 +170,21 @@ const shuffleWheelCornerIds = () => {
 
 // Initialize experiment
 const initializeExperiment = () => {
-  const { trialsByMiniBlock, miniBlockMatrix } = generateTrialSequence(CONFIG.numMiniBlocks)
+  const { blocks, miniBlockMatrix } = generateTrialSequence()
+  const effectiveBlocks = IS_PRACTICE ? blocks.slice(0, 3) : blocks
   // Persist so it survives reloads and is accessible globally if needed
-  api.persist.trialsByMiniBlock = trialsByMiniBlock
+  api.persist.blocks = effectiveBlocks
   api.persist.miniBlockMatrix = miniBlockMatrix
-  api.persist.totalMiniBlocks = trialsByMiniBlock.length
-  api.log.log('Roulette Experiment initialized with', trialsByMiniBlock.length, 'mini-blocks')
+  totalBlocks.value = effectiveBlocks.length
+  api.log.log('Roulette Experiment initialized with', effectiveBlocks.length, 'blocks')
   api.log.log('Mini-blocks matrix:', miniBlockMatrix)
 }
 
 // Phase transition functions
 const startExperiment = () => {
-  blockCueType.value = 'agency'
+  currentBlockIndex.value = 0
+  currentTrialInBlock.value = 0
+  blockCueType.value = currentBlock.value?.blockType || 'agency'
   phase.value = phases.BLOCK_CUE
   api.log.log('Experiment started - block cue (you decide)')
 }
@@ -200,7 +200,7 @@ const startNonAgencyComputerChoice = () => {
   api.log.log('Non-agency block - computer selected wheel:', computerSelectedWheel.value)
 
   const skipTimeoutForFirstPracticeNonAgency =
-    IS_PRACTICE && isNonAgencyTutorialTrial.value && currentTrialInSubBlock.value === 0
+    IS_PRACTICE && isNonAgencyTutorialTrial.value && currentTrialInBlock.value === 0
 
   if (skipTimeoutForFirstPracticeNonAgency) {
     // Show tutorial overlay; no timeout so participants can read.
@@ -219,7 +219,7 @@ const startNonAgencyComputerChoice = () => {
 }
 
 const proceedFromBlockCue = () => {
-  if (currentSubBlock.value === 'agency') {
+  if (currentBlock.value.blockType === 'agency') {
     shuffleWheelCornerIds()
     phase.value = phases.CHOICE
     api.log.log('Block cue acknowledged - agency Trial', completedTrialsCount.value + 1)
@@ -230,7 +230,7 @@ const proceedFromBlockCue = () => {
 
 const handleWheelChoice = (wheelIndex) => {
   // In non-agency blocks, the computer decides; ignore participant clicks here.
-  if (currentSubBlock.value === 'noAgency') {
+  if (currentBlock.value.blockType === 'noAgency') {
     return
   }
 
@@ -240,7 +240,7 @@ const handleWheelChoice = (wheelIndex) => {
   // For agency trials, immediately move on to the confidence rating
   // without an explicit "confirm choice" or approval screen. The
   // participant sees the selection highlight and then the next screen.
-  if (currentSubBlock.value === 'agency') {
+  if (currentBlock.value.blockType === 'agency') {
     isApproved.value = true
     phase.value = phases.CONFIDENCE
     api.log.log('Agency trial - skipping approval screen, moving to confidence')
@@ -270,7 +270,7 @@ const handleComputerChoiceConfirm = (wheelIndex) => {
     clearTimeout(ackTimeoutId.value)
     ackTimeoutId.value = null
   }
-  if (IS_PRACTICE && isNonAgencyTutorialTrial.value && currentTrialInSubBlock.value === 0) {
+  if (IS_PRACTICE && isNonAgencyTutorialTrial.value && currentTrialInBlock.value === 0) {
     // Show non-engagement note on the following confidence screen
     tutorialStep.value = 12
   }
@@ -299,35 +299,23 @@ const proceedToSpin = () => {
 }
 
 const advanceAfterPostBlockQuestions = () => {
-  // Called only once both post-block questions have been answered.
-  // At this moment currentSubBlock represents the post-block that just ended.
-  if (currentSubBlock.value === 'agency') {
-    // Next is the no-agency part of the same mini-block.
-    currentSubBlock.value = 'noAgency'
-    currentTrialInSubBlock.value = 0
-    agencySatisfaction.value = null
-    controlRating.value = null
-    blockCueType.value = 'noAgency'
-    phase.value = phases.BLOCK_CUE
-  } else {
-    // Finished the no-agency part; move to next mini-block (or complete).
-    currentMiniBlock.value++
+  currentBlockIndex.value++
+  currentTrialInBlock.value = 0
+  agencySatisfaction.value = null
+  noAgencySatisfaction.value = null
+  controlRating.value = null
 
-    if (currentMiniBlock.value >= CONFIG.numMiniBlocks) {
-      if (IS_PRACTICE) {
-        finish()
-        return
-      }
-      phase.value = phases.COMPLETE
-    } else {
-      currentSubBlock.value = 'agency'
-      currentTrialInSubBlock.value = 0
-      noAgencySatisfaction.value = null
-      controlRating.value = null
-      blockCueType.value = 'agency'
-      phase.value = phases.BLOCK_CUE
+  if (currentBlockIndex.value >= api.persist.blocks.length) {
+    if (IS_PRACTICE) {
+      finish()
+      return
     }
+    phase.value = phases.COMPLETE
+    return
   }
+
+  blockCueType.value = currentBlock.value.blockType
+  phase.value = phases.BLOCK_CUE
 }
 
 const handleSpinComplete = () => {
@@ -341,9 +329,11 @@ const completeCurrentTrial = () => {
 
   // Record trial data
   const trialData = {
-    miniBlock: currentMiniBlock.value + 1,
-    subBlock: currentSubBlock.value,
-    trialInSubBlock: currentTrialInSubBlock.value,
+    round: currentBlock.value.round,
+    blockSequencePosition: currentBlock.value.blockSequencePosition,
+    miniBlockType: currentBlock.value.miniBlockType,
+    blockType: currentBlock.value.blockType,
+    trialInBlock: currentTrialInBlock.value,
     ...currentTrialData.value,
     selectedWheel: selectedWheel.value,
     isApproved: isApproved.value,
@@ -353,7 +343,7 @@ const completeCurrentTrial = () => {
     timestamp: Date.now(),
   }
   // Non-agency only: whether they clicked the computer-chosen wheel within the time limit
-  if (currentSubBlock.value === 'noAgency') {
+  if (currentBlock.value.blockType === 'noAgency') {
     trialData.acknowledgedComputerChoice = computerChoiceAcknowledged.value
   }
 
@@ -373,16 +363,16 @@ const completeCurrentTrial = () => {
   trialPoints.value = 0
 
   // Move to next trial within current sub-block
-  currentTrialInSubBlock.value++
+  currentTrialInBlock.value++
 
   // If sub-block is complete (4 trials)
-  if (currentTrialInSubBlock.value >= 4) {
+  if (currentTrialInBlock.value >= 4) {
     // After each 4-trial post-block, ask BOTH:
     // - "Happy with your lottery outcome?" (satisfaction)
     // - control feeling question
     // Order is counterbalanced per post-block.
     if (isHappyFirstForCurrentPostBlock.value) {
-      if (currentSubBlock.value === 'agency') {
+      if (currentBlock.value.blockType === 'agency') {
         phase.value = phases.AGENCY_SATISFACTION
       } else {
         phase.value = phases.NO_AGENCY_SATISFACTION
@@ -391,7 +381,7 @@ const completeCurrentTrial = () => {
       phase.value = phases.CONTROL_QUESTION
     }
   } else {
-    if (currentSubBlock.value === 'agency') {
+    if (currentBlock.value.blockType === 'agency') {
       shuffleWheelCornerIds()
       phase.value = phases.CHOICE
     } else {
@@ -405,7 +395,10 @@ const completeCurrentTrial = () => {
 const completeAgencySatisfaction = () => {
   if (!IS_PRACTICE) {
     api.recordData({
-      miniBlock: currentMiniBlock.value + 1,
+      round: currentBlock.value.round,
+      blockSequencePosition: currentBlock.value.blockSequencePosition,
+      miniBlockType: currentBlock.value.miniBlockType,
+      blockType: currentBlock.value.blockType,
       agencySatisfaction: agencySatisfaction.value,
     })
     api.saveData()
@@ -426,7 +419,10 @@ const completeAgencySatisfaction = () => {
 const completeNoAgencySatisfaction = () => {
   if (!IS_PRACTICE) {
     api.recordData({
-      miniBlock: currentMiniBlock.value + 1,
+      round: currentBlock.value.round,
+      blockSequencePosition: currentBlock.value.blockSequencePosition,
+      miniBlockType: currentBlock.value.miniBlockType,
+      blockType: currentBlock.value.blockType,
       noAgencySatisfaction: noAgencySatisfaction.value,
     })
     api.saveData()
@@ -449,10 +445,13 @@ const completeControlQuestion = () => {
 
   if (!IS_PRACTICE) {
     const payload = {
-      miniBlock: currentMiniBlock.value + 1,
+      round: currentBlock.value.round,
+      blockSequencePosition: currentBlock.value.blockSequencePosition,
+      miniBlockType: currentBlock.value.miniBlockType,
+      blockType: currentBlock.value.blockType,
     }
     // Store control rating in both condition keys so analyses can separate by block type.
-    if (currentSubBlock.value === 'agency') {
+    if (currentBlock.value.blockType === 'agency') {
       payload.agencyControlRating = controlRating.value
       payload.noAgencyControlRating = null
     } else {
@@ -471,7 +470,7 @@ const completeControlQuestion = () => {
     advanceAfterPostBlockQuestions()
   } else {
     // Control was asked first, so now show the happy question.
-    if (currentSubBlock.value === 'agency') {
+    if (currentBlock.value.blockType === 'agency') {
       agencySatisfaction.value = null
       phase.value = phases.AGENCY_SATISFACTION
     } else {

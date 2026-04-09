@@ -108,49 +108,81 @@ export function generateMiniBlocks() {
 // Generate trials grouped by mini-block with paired agency/no-agency sub-blocks
 // Uses SMILE's randomization utils for shuffling
 import { shuffle } from '@/core/utils/randomization'
+import blockSequences from './block_sequences.json'
 
 /**
  * Generates trial sequence with paired agency and no-agency blocks that share identical outcomes
  * @param {number} numMiniBlocks - Number of mini-blocks (columns) to generate (default 5)
  * @returns {{ trialsByMiniBlock: Array, miniBlockMatrix: number[][] }}
  */
-export function generateTrialSequence(numMiniBlocks = 5) {
+export function generateTrialSequence(roundSequenceIndices) {
   const miniBlockMatrix = generateMiniBlocks()
   const probabilities = [0.2, 0.4, 0.6, 0.8]
 
-  const trialsByMiniBlock = []
-
-  for (let mb = 0; mb < numMiniBlocks; mb++) {
-    // Agency block (4 trials)
-    const agencyTrials = []
-    for (let probIndex = 0; probIndex < 4; probIndex++) {
-      agencyTrials.push({
-        miniBlock: mb + 1,
-        blockType: 'agency',
-        probability: probabilities[probIndex],
-        outcomeWin: miniBlockMatrix[probIndex][mb] === 1,
-        agency: true,
-      })
-    }
-
-    // No-agency block (4 trials) - SAME outcomes
-    const noAgencyTrials = []
-    for (let probIndex = 0; probIndex < 4; probIndex++) {
-      noAgencyTrials.push({
-        miniBlock: mb + 1,
-        blockType: 'noAgency',
-        probability: probabilities[probIndex],
-        outcomeWin: miniBlockMatrix[probIndex][mb] === 1, // SAME outcome
-        agency: false,
-      })
-    }
-
-    trialsByMiniBlock.push({
-      agencyBlock: shuffle(agencyTrials),
-      noAgencyBlock: shuffle(noAgencyTrials),
-      miniBlockNumber: mb + 1,
-    })
+  const pickDistinctIndices = (k, n) => {
+    const selected = new Set()
+    while (selected.size < k) selected.add(Math.floor(Math.random() * n))
+    return Array.from(selected)
   }
 
-  return { trialsByMiniBlock, miniBlockMatrix }
+  const sequencesCount = blockSequences.length
+  const selectedIndices =
+    Array.isArray(roundSequenceIndices) && roundSequenceIndices.length === 3
+      ? roundSequenceIndices
+      : pickDistinctIndices(3, sequencesCount)
+
+  console.log('[trialgen] selected round sequence indices:', selectedIndices)
+
+  const agencyPositions = [1, 2, 4, 6, 8]
+  const mirrorMap = { 3: 1, 5: 2, 7: 4, 9: 6, 10: 8 }
+
+  const blocks = []
+
+  for (let round = 1; round <= 3; round++) {
+    const sequenceIndex = selectedIndices[round - 1]
+    const sequence = blockSequences[sequenceIndex]
+    console.log(`[trialgen] round ${round} sequence index:`, sequenceIndex, 'sequence:', sequence)
+
+    const agencyTypeByPosition = {}
+    for (let i = 0; i < agencyPositions.length; i++) {
+      agencyTypeByPosition[agencyPositions[i]] = sequence[i]
+    }
+
+    const blockOrder = []
+    for (let pos = 1; pos <= 10; pos++) {
+      const isAgency = agencyPositions.includes(pos)
+      const mirroredFrom = mirrorMap[pos]
+      const miniBlockType = isAgency ? agencyTypeByPosition[pos] : agencyTypeByPosition[mirroredFrom]
+      const blockType = isAgency ? 'agency' : 'noAgency'
+      blockOrder.push({ blockSequencePosition: pos, miniBlockType, blockType })
+
+      const trials = []
+      for (let probIndex = 0; probIndex < probabilities.length; probIndex++) {
+        trials.push({
+          round,
+          blockSequencePosition: pos,
+          miniBlockType,
+          blockType,
+          probability: probabilities[probIndex],
+          outcomeWin: miniBlockMatrix[probIndex][miniBlockType - 1] === 1,
+          agency: blockType === 'agency',
+        })
+      }
+
+      blocks.push({
+        round,
+        blockSequencePosition: pos,
+        miniBlockType,
+        blockType,
+        trials: shuffle(trials),
+      })
+    }
+
+    console.log(
+      `[trialgen] round ${round} block order:`,
+      blockOrder.map((b) => `${b.blockSequencePosition}:${b.blockType}-MB${b.miniBlockType}`).join(' | ')
+    )
+  }
+
+  return { blocks, miniBlockMatrix }
 }

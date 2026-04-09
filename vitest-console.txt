@@ -1,0 +1,20 @@
+  ➜  Regenerating local environment file based on git info env/.env.git.local
+
+ RUN  v3.2.4 /home/aabaran/Desktop/Culture_Choice
+
+stdout | tests/vitest/user/trialgen-blocks.test.js > trial generation (blocks) > logs selected indices, sequences, and block order
+[trialgen] selected round sequence indices: [ 0, 1, 2 ]
+[trialgen] round 1 sequence index: 0 sequence: [ 1, 2, 3, 4, 5 ]
+[trialgen] round 1 block order: 1:agency-MB1 | 2:agency-MB2 | 3:noAgency-MB1 | 4:agency-MB3 | 5:noAgency-MB2 | 6:agency-MB4 | 7:noAgency-MB3 | 8:agency-MB5 | 9:noAgency-MB4 | 10:noAgency-MB5
+[trialgen] round 2 sequence index: 1 sequence: [ 1, 2, 3, 5, 4 ]
+[trialgen] round 2 block order: 1:agency-MB1 | 2:agency-MB2 | 3:noAgency-MB1 | 4:agency-MB3 | 5:noAgency-MB2 | 6:agency-MB5 | 7:noAgency-MB3 | 8:agency-MB4 | 9:noAgency-MB5 | 10:noAgency-MB4
+[trialgen] round 3 sequence index: 2 sequence: [ 1, 2, 4, 3, 5 ]
+[trialgen] round 3 block order: 1:agency-MB1 | 2:agency-MB2 | 3:noAgency-MB1 | 4:agency-MB4 | 5:noAgency-MB2 | 6:agency-MB3 | 7:noAgency-MB4 | 8:agency-MB5 | 9:noAgency-MB3 | 10:noAgency-MB5
+
+ ✓ tests/vitest/user/trialgen-blocks.test.js > trial generation (blocks) > logs selected indices, sequences, and block order 5ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:35:30
+   Duration  799ms (transform 60ms, setup 0ms, collect 52ms, tests 6ms, environment 303ms, prepare 107ms)
+
