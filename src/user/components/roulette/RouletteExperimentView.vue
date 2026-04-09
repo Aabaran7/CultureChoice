@@ -92,8 +92,8 @@ const trialPoints = ref(0)
 const tutorialStep = ref(IS_PRACTICE ? 0 : -1)
 
 // Computed properties
-const totalTrials = computed(() => api.persist.blocks.length * 4)
-const currentBlock = computed(() => api.persist.blocks[currentBlockIndex.value])
+const totalTrials = computed(() => (api.persist.blocks?.length ?? 0) * 4)
+const currentBlock = computed(() => api.persist.blocks?.[currentBlockIndex.value])
 const currentSubBlock = computed(() => currentBlock.value?.blockType)
 const lastLoggedBlockIndex = ref(-1)
 
@@ -105,6 +105,8 @@ const controlPhaseStartedAt = ref(null)
 
 const selectionRT = ref(null)
 const confidenceRT = ref(null)
+const satisfactionRT = ref(null)
+const controlRT = ref(null)
 
 const getMiniBlockWinCategory = (miniBlockType) => {
   if (miniBlockType === 2 || miniBlockType === 4) return 'low'
@@ -136,7 +138,7 @@ const currentTrialData = computed(() => {
 })
 const completedTrialsCount = computed(() => currentBlockIndex.value * 4 + currentTrialInBlock.value)
 const progress = computed(() => ((completedTrialsCount.value + 1) / totalTrials.value) * 100)
-const isComplete = computed(() => currentBlockIndex.value >= api.persist.blocks.length)
+const isComplete = computed(() => currentBlockIndex.value >= (api.persist.blocks?.length ?? 0))
 
 const isAgencyTutorialTrial = computed(() =>
   IS_PRACTICE &&
@@ -354,8 +356,10 @@ const advanceAfterPostBlockQuestions = () => {
   agencySatisfaction.value = null
   noAgencySatisfaction.value = null
   controlRating.value = null
+  satisfactionRT.value = null
+  controlRT.value = null
 
-  if (currentBlockIndex.value >= api.persist.blocks.length) {
+  if (currentBlockIndex.value >= (api.persist.blocks?.length ?? 0)) {
     if (IS_PRACTICE) {
       finish()
       return
@@ -468,7 +472,7 @@ const completeCurrentTrial = () => {
 }
 
 const completeAgencySatisfaction = () => {
-  const satisfactionRT = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
+  satisfactionRT.value = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     api.recordData({
       round: currentBlock.value.round,
@@ -476,7 +480,8 @@ const completeAgencySatisfaction = () => {
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
       miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
-      satisfactionRT,
+      satisfactionRT: satisfactionRT.value,
+      controlRT: controlRT.value,
       agencySatisfaction: agencySatisfaction.value,
     })
     api.saveData()
@@ -495,7 +500,7 @@ const completeAgencySatisfaction = () => {
 }
 
 const completeNoAgencySatisfaction = () => {
-  const satisfactionRT = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
+  satisfactionRT.value = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     api.recordData({
       round: currentBlock.value.round,
@@ -503,7 +508,8 @@ const completeNoAgencySatisfaction = () => {
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
       miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
-      satisfactionRT,
+      satisfactionRT: satisfactionRT.value,
+      controlRT: controlRT.value,
       noAgencySatisfaction: noAgencySatisfaction.value,
     })
     api.saveData()
@@ -524,7 +530,7 @@ const completeNoAgencySatisfaction = () => {
 const completeControlQuestion = () => {
   if (controlRating.value === null) return
 
-  const controlRT = controlPhaseStartedAt.value ? Date.now() - controlPhaseStartedAt.value : null
+  controlRT.value = controlPhaseStartedAt.value ? Date.now() - controlPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     const payload = {
       round: currentBlock.value.round,
@@ -532,7 +538,8 @@ const completeControlQuestion = () => {
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
       miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
-      controlRT,
+      satisfactionRT: satisfactionRT.value,
+      controlRT: controlRT.value,
     }
     // Store control rating in both condition keys so analyses can separate by block type.
     if (currentBlock.value.blockType === 'agency') {
