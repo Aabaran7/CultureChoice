@@ -230,7 +230,12 @@ function finish() {
                   {{ dateValue ? df.format(dateValue.toDate(getLocalTimeZone())) : 'Pick a date' }}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent class="w-auto p-0" :trap-focus="false" :disable-outside-pointer-events="false" :modal="false">
+              <PopoverContent
+                class="w-auto p-0"
+                :trap-focus="false"
+                :disable-outside-pointer-events="false"
+                :modal="false"
+              >
                 <Calendar v-model="dateValue" initial-focus @update:modelValue="onDateSelect" />
               </PopoverContent>
             </Popover>

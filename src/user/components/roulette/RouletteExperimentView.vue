@@ -38,7 +38,7 @@ const phases = {
   NO_AGENCY_SATISFACTION: 'noAgencySatisfaction',
   CONTROL_QUESTION: 'controlQuestion',
   ITI: 'iti',
-  COMPLETE: 'complete'
+  COMPLETE: 'complete',
 }
 
 // Trial interface
@@ -47,7 +47,7 @@ const createTrial = (trialNumber, probability, miniBlock, outcomeWin, agency) =>
   probability,
   miniBlock,
   outcomeWin,
-  agency
+  agency,
 })
 
 // Config
@@ -99,22 +99,26 @@ const currentTrialData = computed(() => {
   const blockTrials = currentSubBlock.value === 'agency' ? mbData.agencyBlock : mbData.noAgencyBlock
   return blockTrials[currentTrialInSubBlock.value]
 })
-const completedTrialsCount = computed(() => currentMiniBlock.value * 8 + (currentSubBlock.value === 'noAgency' ? 4 : 0) + currentTrialInSubBlock.value)
+const completedTrialsCount = computed(
+  () => currentMiniBlock.value * 8 + (currentSubBlock.value === 'noAgency' ? 4 : 0) + currentTrialInSubBlock.value
+)
 const progress = computed(() => ((completedTrialsCount.value + 1) / totalTrials.value) * 100)
 const isComplete = computed(() => currentMiniBlock.value >= CONFIG.numMiniBlocks)
 
-const isAgencyTutorialTrial = computed(() =>
-  IS_PRACTICE &&
-  currentMiniBlock.value === 0 &&
-  currentSubBlock.value === 'agency' &&
-  currentTrialInSubBlock.value === 0,
+const isAgencyTutorialTrial = computed(
+  () =>
+    IS_PRACTICE &&
+    currentMiniBlock.value === 0 &&
+    currentSubBlock.value === 'agency' &&
+    currentTrialInSubBlock.value === 0
 )
 
-const isNonAgencyTutorialTrial = computed(() =>
-  IS_PRACTICE &&
-  currentMiniBlock.value === 0 &&
-  currentSubBlock.value === 'noAgency' &&
-  currentTrialInSubBlock.value === 0,
+const isNonAgencyTutorialTrial = computed(
+  () =>
+    IS_PRACTICE &&
+    currentMiniBlock.value === 0 &&
+    currentSubBlock.value === 'noAgency' &&
+    currentTrialInSubBlock.value === 0
 )
 
 const displayTotalPoints = computed(() => totalPoints.value + (spinComplete.value ? trialPoints.value : 0))
@@ -284,7 +288,7 @@ const handleConfidenceRating = (rating) => {
 
 const proceedToSpin = () => {
   if (confidenceRating.value === null) return
-  
+
   phase.value = phases.SPIN
   spinComplete.value = false
   // Points are determined by the pre-generated outcome (not by the animation),
@@ -487,21 +491,21 @@ const downloadResults = () => {
     completedTrials: results.value.length,
     averageConfidence: results.value.reduce((sum, t) => sum + t.confidenceRating, 0) / results.value.length,
     averageSatisfaction: results.value.reduce((sum, t) => sum + t.satisfactionRating, 0) / results.value.length,
-    agencyRate: results.value.filter(t => t.agency).length / results.value.length,
-    winRate: results.value.filter(t => t.outcomeWin).length / results.value.length,
-    completedAt: new Date().toISOString()
+    agencyRate: results.value.filter((t) => t.agency).length / results.value.length,
+    winRate: results.value.filter((t) => t.outcomeWin).length / results.value.length,
+    completedAt: new Date().toISOString(),
   }
-  
+
   const exportData = {
     summary,
     trials: results.value,
-    miniBlocks: miniBlocks.value
+    miniBlocks: miniBlocks.value,
   }
-  
+
   const dataStr = JSON.stringify(exportData, null, 2)
   const dataBlob = new Blob([dataStr], { type: 'application/json' })
   const url = URL.createObjectURL(dataBlob)
-  
+
   const link = document.createElement('a')
   link.href = url
   link.download = `roulette_experiment_${summary.participantId}.json`
@@ -509,7 +513,7 @@ const downloadResults = () => {
   link.click()
   document.body.removeChild(link)
   URL.revokeObjectURL(url)
-  
+
   api.log.log('Results downloaded')
 }
 
@@ -556,16 +560,19 @@ onUnmounted(() => {
   document.body.style.overflow = previousOverflow.body
 })
 
-watch(() => phase.value, () => {
-  // Recompute wheel size when the layout changes
-  setTimeout(() => {
-    const el = containerEl.value
-    if (el) {
-      const event = new Event('resize')
-      window.dispatchEvent(event)
-    }
-  }, 0)
-})
+watch(
+  () => phase.value,
+  () => {
+    // Recompute wheel size when the layout changes
+    setTimeout(() => {
+      const el = containerEl.value
+      if (el) {
+        const event = new Event('resize')
+        window.dispatchEvent(event)
+      }
+    }, 0)
+  }
+)
 
 // Respect toggle changes during the spin phase
 watch(animationsEnabled, (newValue) => {
@@ -603,8 +610,9 @@ api.setAutofill(autofill)
       <h1 class="text-3xl font-bold">Spinning Wheel Experiment</h1>
       <div class="max-w-2xl mx-auto space-y-4">
         <p v-if="IS_PRACTICE" class="text-lg">
-          Before the main task, you will complete a short practice. The three wheels always have equal chances of winning.
-          Each WIN earns {{ WIN_POINTS }} points; losses earn 0 points, but no points are deducted. The points earned during these practice rounds do not count.
+          Before the main task, you will complete a short practice. The three wheels always have equal chances of
+          winning. Each WIN earns {{ WIN_POINTS }} points; losses earn 0 points, but no points are deducted. The points
+          earned during these practice rounds do not count.
         </p>
         <template v-else>
           <p class="text-lg">
@@ -625,13 +633,9 @@ api.setAutofill(autofill)
           <template v-if="blockCueType === 'agency'">
             For the next 4 trials, <span class="font-bold">you decide</span>.
           </template>
-          <template v-else>
-            For the next 4 trials, <span class="font-bold">the computer decides</span>.
-          </template>
+          <template v-else> For the next 4 trials, <span class="font-bold">the computer decides</span>. </template>
         </h2>
-        <Button @click="proceedFromBlockCue" size="lg">
-          Continue
-        </Button>
+        <Button @click="proceedFromBlockCue" size="lg"> Continue </Button>
       </div>
     </div>
 
@@ -735,7 +739,6 @@ api.setAutofill(autofill)
           />
         </template>
       </div>
-      
     </div>
 
     <!-- Approval Phase (used for non-agency only) -->
@@ -744,107 +747,108 @@ api.setAutofill(autofill)
         <div class="text-center mb-4">
           <h2 class="text-xl font-bold mb-1">Computer&apos;s Choice</h2>
           <p class="text-muted-foreground">
-            The computer has selected one of the wheels. Please click the pulsing wheel within a few seconds to continue.
+            The computer has selected one of the wheels. Please click the pulsing wheel within a few seconds to
+            continue.
           </p>
         </div>
 
-      <div
-        ref="containerEl"
-        class="relative mx-auto"
-        :style="{ width: `${pyramidWidthPx}px`, height: `${pyramidHeightPx}px` }"
-      >
-        <template v-if="isPointUp">
-          <!-- Point-up pyramid: 1 wheel on top, 2 wheels on the base -->
-          <!-- Top -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-top-${wheelCornerIds[0]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[0]"
-            :size="wheelSize"
-            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: '0px' }"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
-            :disabled="wheelCornerIds[0] !== computerSelectedWheel"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
-          />
+        <div
+          ref="containerEl"
+          class="relative mx-auto"
+          :style="{ width: `${pyramidWidthPx}px`, height: `${pyramidHeightPx}px` }"
+        >
+          <template v-if="isPointUp">
+            <!-- Point-up pyramid: 1 wheel on top, 2 wheels on the base -->
+            <!-- Top -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-top-${wheelCornerIds[0]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[0]"
+              :size="wheelSize"
+              :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: '0px' }"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
+              :disabled="wheelCornerIds[0] !== computerSelectedWheel"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
+            />
 
-          <!-- Base-left -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-bl-${wheelCornerIds[1]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[1]"
-            :size="wheelSize"
-            :style="{ position: 'absolute', left: '0px', top: `${pyramidBottomY}px` }"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
-            :disabled="wheelCornerIds[1] !== computerSelectedWheel"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
-          />
+            <!-- Base-left -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-bl-${wheelCornerIds[1]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[1]"
+              :size="wheelSize"
+              :style="{ position: 'absolute', left: '0px', top: `${pyramidBottomY}px` }"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
+              :disabled="wheelCornerIds[1] !== computerSelectedWheel"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
+            />
 
-          <!-- Base-right -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-br-${wheelCornerIds[2]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[2]"
-            :size="wheelSize"
-            :style="{
-              position: 'absolute',
-              left: `${pyramidWidthPx - wheelSize}px`,
-              top: `${pyramidBottomY}px`,
-            }"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
-            :disabled="wheelCornerIds[2] !== computerSelectedWheel"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
-          />
-        </template>
+            <!-- Base-right -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-br-${wheelCornerIds[2]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[2]"
+              :size="wheelSize"
+              :style="{
+                position: 'absolute',
+                left: `${pyramidWidthPx - wheelSize}px`,
+                top: `${pyramidBottomY}px`,
+              }"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
+              :disabled="wheelCornerIds[2] !== computerSelectedWheel"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
+            />
+          </template>
 
-        <template v-else>
-          <!-- Point-down pyramid: 2 wheels on top, 1 wheel on the base -->
-          <!-- Top-left -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-tl-${wheelCornerIds[0]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[0]"
-            :size="wheelSize"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
-            :disabled="wheelCornerIds[0] !== computerSelectedWheel"
-            :style="{ position: 'absolute', left: '0px', top: '0px' }"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
-          />
+          <template v-else>
+            <!-- Point-down pyramid: 2 wheels on top, 1 wheel on the base -->
+            <!-- Top-left -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-tl-${wheelCornerIds[0]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[0]"
+              :size="wheelSize"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[0]"
+              :disabled="wheelCornerIds[0] !== computerSelectedWheel"
+              :style="{ position: 'absolute', left: '0px', top: '0px' }"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[0])"
+            />
 
-          <!-- Top-right -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-tr-${wheelCornerIds[1]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[1]"
-            :size="wheelSize"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
-            :disabled="wheelCornerIds[1] !== computerSelectedWheel"
-            :style="{
-              position: 'absolute',
-              left: `${pyramidWidthPx - wheelSize}px`,
-              top: '0px',
-            }"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
-          />
+            <!-- Top-right -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-tr-${wheelCornerIds[1]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[1]"
+              :size="wheelSize"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[1]"
+              :disabled="wheelCornerIds[1] !== computerSelectedWheel"
+              :style="{
+                position: 'absolute',
+                left: `${pyramidWidthPx - wheelSize}px`,
+                top: '0px',
+              }"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[1])"
+            />
 
-          <!-- Base (bottom center) -->
-          <RouletteWheel
-            :key="`approval-${absoluteTrialNumber}-bottom-${wheelCornerIds[2]}`"
-            :probability="currentTrialData.probability"
-            :wheel-index="wheelCornerIds[2]"
-            :size="wheelSize"
-            :is-selected="false"
-            :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
-            :disabled="wheelCornerIds[2] !== computerSelectedWheel"
-            :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: `${pyramidBottomY}px` }"
-            @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
-          />
-        </template>
-      </div>
+            <!-- Base (bottom center) -->
+            <RouletteWheel
+              :key="`approval-${absoluteTrialNumber}-bottom-${wheelCornerIds[2]}`"
+              :probability="currentTrialData.probability"
+              :wheel-index="wheelCornerIds[2]"
+              :size="wheelSize"
+              :is-selected="false"
+              :is-computer-choice="computerSelectedWheel === wheelCornerIds[2]"
+              :disabled="wheelCornerIds[2] !== computerSelectedWheel"
+              :style="{ position: 'absolute', left: `${pyramidCornerOffsetPx}px`, top: `${pyramidBottomY}px` }"
+              @click="handleComputerChoiceConfirm(wheelCornerIds[2])"
+            />
+          </template>
+        </div>
       </div>
     </div>
 
@@ -853,42 +857,38 @@ api.setAutofill(autofill)
       <div class="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[45vh] w-full">
         <div class="text-center mb-2">
           <h2 class="text-xl font-bold mb-1">Rate Your Confidence</h2>
-          
         </div>
-      <RatingScale
-        label=""
-        :min="0"
-        :max="100"
-        :value="confidenceRating"
-        leftIcon="thumbs"
-        :hideLabels="true"
-        :hideValue="true"
-        :wide="true"
-        widthClass="w-[40vw] md:w-[35vw] lg:w-[30vw]"
-        trackHeightClass="h-[12px]"
-        :largeIcons="true"
-        @change="handleConfidenceRating"
-      />
+        <RatingScale
+          label=""
+          :min="0"
+          :max="100"
+          :value="confidenceRating"
+          leftIcon="thumbs"
+          :hideLabels="true"
+          :hideValue="true"
+          :wide="true"
+          widthClass="w-[40vw] md:w-[35vw] lg:w-[30vw]"
+          trackHeightClass="h-[12px]"
+          :largeIcons="true"
+          @change="handleConfidenceRating"
+        />
       </div>
       <div v-if="confidenceRating !== null" class="text-center mt-2">
-        <Button @click="proceedToSpin" size="lg">
-          Continue
-        </Button>
+        <Button @click="proceedToSpin" size="lg"> Continue </Button>
       </div>
     </div>
 
     <!-- Spin Phase -->
     <div v-else-if="phase === phases.SPIN" class="space-y-6">
       <div class="text-center">
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4">{{ animationsEnabled ? 'Wheel Spinning...' : 'Outcome' }}</h2>
-        <p
-          class="text-muted-foreground"
-          :class="{ invisible: !animationsEnabled }"
-        >
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4">
+          {{ animationsEnabled ? 'Wheel Spinning...' : 'Outcome' }}
+        </h2>
+        <p class="text-muted-foreground" :class="{ invisible: !animationsEnabled }">
           The selected wheel is spinning to reveal the outcome.
         </p>
       </div>
-      
+
       <div
         ref="containerEl"
         class="relative mx-auto"
@@ -997,17 +997,13 @@ api.setAutofill(autofill)
           />
         </template>
       </div>
-      
+
       <div v-if="spinComplete" class="text-center">
         <div class="text-3xl font-bold mb-4" :class="currentTrialData.outcomeWin ? 'text-green-600' : 'text-red-600'">
           {{ currentTrialData.outcomeWin ? 'WIN!' : 'LOSE' }}
         </div>
-        <div class="text-muted-foreground mb-4">
-          +{{ trialPoints }} points (Total: {{ displayTotalPoints }})
-        </div>
-        <Button @click="completeCurrentTrial" size="lg">
-          Continue
-        </Button>
+        <div class="text-muted-foreground mb-4">+{{ trialPoints }} points (Total: {{ displayTotalPoints }})</div>
+        <Button @click="completeCurrentTrial" size="lg"> Continue </Button>
       </div>
     </div>
 
@@ -1030,7 +1026,7 @@ api.setAutofill(autofill)
           widthClass="w-[40vw] md:w-[35vw] lg:w-[30vw]"
           trackHeightClass="h-[12px]"
           :largeIcons="true"
-          @change="(val) => agencySatisfaction = val"
+          @change="(val) => (agencySatisfaction = val)"
         />
       </div>
       <div class="text-center mt-2">
@@ -1059,7 +1055,7 @@ api.setAutofill(autofill)
           widthClass="w-[40vw] md:w-[35vw] lg:w-[30vw]"
           trackHeightClass="h-[12px]"
           :largeIcons="true"
-          @change="(val) => noAgencySatisfaction = val"
+          @change="(val) => (noAgencySatisfaction = val)"
         />
       </div>
       <div class="text-center mt-2">
@@ -1096,9 +1092,7 @@ api.setAutofill(autofill)
       </div>
 
       <div class="text-center">
-        <Button @click="completeControlQuestion" :disabled="controlRating === null" size="lg">
-          Continue
-        </Button>
+        <Button @click="completeControlQuestion" :disabled="controlRating === null" size="lg"> Continue </Button>
       </div>
     </div>
 
@@ -1111,10 +1105,16 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Choosing a wheel</h2>
         <p class="text-foreground">
-          Now you will do a practice round. After this, you will take a short quiz, and then the main experiment will begin.
+          Now you will do a practice round. After this, you will take a short quiz, and then the main experiment will
+          begin.
         </p>
         <p class="text-muted-foreground">
-          You will always see three wheels. <span class="font-bold">Green is the winning colour</span>: if after spinning, the hand is pointing to a green field, you <span class="font-bold">win 50 points</span>. Red is the losing colour: if after spinning, the hand is pointing to a red field, you <span class="font-bold">win 0 points</span>. All three wheels have the same probability of winning – there is no “better” wheel. In <span class="font-bold">you decide blocks</span>, click on one wheel to select it. You will now practice the selection. Note that points won in the practice round do not count towards your total.
+          You will always see three wheels. <span class="font-bold">Green is the winning colour</span>: if after
+          spinning, the hand is pointing to a green field, you <span class="font-bold">win 50 points</span>. Red is the
+          losing colour: if after spinning, the hand is pointing to a red field, you
+          <span class="font-bold">win 0 points</span>. All three wheels have the same probability of winning – there is
+          no “better” wheel. In <span class="font-bold">you decide blocks</span>, click on one wheel to select it. You
+          will now practice the selection. Note that points won in the practice round do not count towards your total.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 1">Got it</Button>
@@ -1130,8 +1130,8 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-bold">Confidence rating</h2>
         <p>
-          After each trial, rate how confident you are about wining. Move the slider from “not confident at
-          all” to “extremely confident”. You will do this after every trial in the task
+          After each trial, rate how confident you are about wining. Move the slider from “not confident at all” to
+          “extremely confident”. You will do this after every trial in the task
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 2">Got it</Button>
@@ -1147,7 +1147,10 @@ api.setAutofill(autofill)
       <div class="bg-white rounded-lg shadow-lg max-w-lg p-6 text-left space-y-4">
         <h2 class="text-xl font-semibold">When <span class="font-bold">the computer decides</span></h2>
         <p class="text-foreground">
-          In <span class="font-bold">the computer decides</span> blocks, the wheel will be chosen for you. You must click on the chosen wheel, which will be pulsing, to confirm. All three wheels again have the same probability of winning. You will now practice this block. As before, points won in the practice round do not count towards your total.
+          In <span class="font-bold">the computer decides</span> blocks, the wheel will be chosen for you. You must
+          click on the chosen wheel, which will be pulsing, to confirm. All three wheels again have the same probability
+          of winning. You will now practice this block. As before, points won in the practice round do not count towards
+          your total.
         </p>
         <div class="text-right">
           <Button size="sm" @click="tutorialStep = 11">Got it</Button>
@@ -1159,26 +1162,24 @@ api.setAutofill(autofill)
     <div v-else-if="phase === phases.COMPLETE" class="text-center space-y-6">
       <h1 class="text-3xl font-bold text-green-600">Experiment Complete!</h1>
       <div class="max-w-md mx-auto space-y-4">
-        <p class="text-lg">
-          Thank you for participating in this experiment.
-        </p>
-        <p>
-          You completed {{ results.length }} trials. Your data has been recorded.
-        </p>
+        <p class="text-lg">Thank you for participating in this experiment.</p>
+        <p>You completed {{ results.length }} trials. Your data has been recorded.</p>
         <div class="space-y-2 text-sm">
-          <p>Average Confidence: {{ Math.round(results.reduce((sum, t) => sum + t.confidenceRating, 0) / results.length) }}%</p>
-          <p>Average Satisfaction: {{ Math.round(results.reduce((sum, t) => sum + t.satisfactionRating, 0) / results.length) }}%</p>
-          <p>Win Rate: {{ Math.round((results.filter(t => t.outcomeWin).length / results.length) * 100) }}%</p>
+          <p>
+            Average Confidence:
+            {{ Math.round(results.reduce((sum, t) => sum + t.confidenceRating, 0) / results.length) }}%
+          </p>
+          <p>
+            Average Satisfaction:
+            {{ Math.round(results.reduce((sum, t) => sum + t.satisfactionRating, 0) / results.length) }}%
+          </p>
+          <p>Win Rate: {{ Math.round((results.filter((t) => t.outcomeWin).length / results.length) * 100) }}%</p>
         </div>
       </div>
-      
+
       <div class="space-x-4">
-        <Button @click="downloadResults" variant="outline">
-          Download Results
-        </Button>
-        <Button @click="finish">
-          Continue
-        </Button>
+        <Button @click="downloadResults" variant="outline"> Download Results </Button>
+        <Button @click="finish"> Continue </Button>
       </div>
     </div>
   </ConstrainedPage>

@@ -9,11 +9,11 @@ import { ref, computed, watch, onMounted } from 'vue'
 const props = defineProps({
   probability: {
     type: Number,
-    required: true
+    required: true,
   },
   wheelIndex: {
     type: Number,
-    required: true
+    required: true,
   },
   // Pixel size of the rendered SVG (scales the 128x128 viewBox)
   size: {
@@ -22,7 +22,7 @@ const props = defineProps({
   },
   isSelected: {
     type: Boolean,
-    default: false
+    default: false,
   },
   // Optional highlight for non-agency computer choice
   isComputerChoice: {
@@ -31,16 +31,16 @@ const props = defineProps({
   },
   disabled: {
     type: Boolean,
-    default: false
+    default: false,
   },
   isSpinning: {
     type: Boolean,
-    default: false
+    default: false,
   },
   outcome: {
     type: Boolean,
-    default: null
-  }
+    default: null,
+  },
 })
 
 const emit = defineEmits(['click', 'spin-complete'])
@@ -55,13 +55,10 @@ const segmentAngle = 9 // 360 / 40 segments
 const createBaseWheelPattern = (probability) => {
   const totalSegments = 40
   const winSegments = Math.round(probability * totalSegments)
-  
+
   // Create win/loss array
-  const segmentTypes = [
-    ...Array(winSegments).fill(true),
-    ...Array(totalSegments - winSegments).fill(false)
-  ]
-  
+  const segmentTypes = [...Array(winSegments).fill(true), ...Array(totalSegments - winSegments).fill(false)]
+
   // Seeded shuffle using probability as seed
   const seed = Math.floor(probability * 1000)
   let random = seed
@@ -69,13 +66,13 @@ const createBaseWheelPattern = (probability) => {
     random = (random * 9301 + 49297) % 233280
     return random / 233280
   }
-  
+
   // Fisher-Yates shuffle with seeded random
   for (let i = segmentTypes.length - 1; i > 0; i--) {
     const j = Math.floor(seededRandom() * (i + 1))
     ;[segmentTypes[i], segmentTypes[j]] = [segmentTypes[j], segmentTypes[i]]
   }
-  
+
   return segmentTypes
 }
 
@@ -84,35 +81,35 @@ const generateSegments = () => {
   const baseSegmentTypes = createBaseWheelPattern(props.probability)
   const wheelRotation = props.wheelIndex * 120 // 0°, 120°, 240°
   const segments = []
-  
+
   for (let i = 0; i < 40; i++) {
     const angle = i * segmentAngle - 90 + wheelRotation
     const startAngle = (angle * Math.PI) / 180
     const endAngle = ((angle + segmentAngle) * Math.PI) / 180
-    
+
     const x1 = centerX + radius * Math.cos(startAngle)
     const y1 = centerY + radius * Math.sin(startAngle)
     const x2 = centerX + radius * Math.cos(endAngle)
     const y2 = centerY + radius * Math.sin(endAngle)
-    
+
     const largeArcFlag = segmentAngle > 180 ? 1 : 0
-    
+
     const pathData = [
       `M ${centerX} ${centerY}`,
       `L ${x1} ${y1}`,
       `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
-      'Z'
+      'Z',
     ].join(' ')
-    
+
     const isWin = baseSegmentTypes[i]
-    
+
     segments.push({
       pathData,
       isWin,
-      index: i
+      index: i,
     })
   }
-  
+
   return segments
 }
 
@@ -127,15 +124,13 @@ const targetRotation = ref(0)
 const getOutcomeRotation = (withExtraSpins = true) => {
   const baseSegmentTypes = createBaseWheelPattern(props.probability)
   const wheelRotation = props.wheelIndex * 120
-  
+
   // Find all segments matching the outcome
-  const targetSegments = baseSegmentTypes
-    .map((isWin, i) => isWin === props.outcome ? i : -1)
-    .filter(i => i !== -1)
-  
+  const targetSegments = baseSegmentTypes.map((isWin, i) => (isWin === props.outcome ? i : -1)).filter((i) => i !== -1)
+
   // Random segment of correct type
   const targetSegmentIndex = targetSegments[Math.floor(Math.random() * targetSegments.length)]
-  
+
   // Land the pointer in the exact middle of the selected segment.
   // This avoids edge cases where the pointer overlaps a color transition.
   const baseAngle = targetSegmentIndex * segmentAngle + segmentAngle / 2 + wheelRotation
@@ -169,18 +164,24 @@ watch(
       console.log('Target rotation set (no animation):', targetRotation.value)
     }
   },
-  { immediate: true },
+  { immediate: true }
 )
 
 // Also log when component receives isSpinning prop
-watch(() => props.isSpinning, (newVal) => {
-  console.log('isSpinning changed to:', newVal)
-})
+watch(
+  () => props.isSpinning,
+  (newVal) => {
+    console.log('isSpinning changed to:', newVal)
+  }
+)
 
 // Log the current rotation value
-watch(() => targetRotation.value, (newVal) => {
-  console.log('targetRotation changed to:', newVal)
-})
+watch(
+  () => targetRotation.value,
+  (newVal) => {
+    console.log('targetRotation changed to:', newVal)
+  }
+)
 
 // Handle click
 const handleClick = () => {
@@ -196,38 +197,36 @@ const handleAnimationComplete = () => {
 }
 
 // Watch for spin completion
-watch(() => props.isSpinning, (newVal) => {
-  if (!newVal) {
-    // Reset rotation when not spinning
+watch(
+  () => props.isSpinning,
+  (newVal) => {
+    if (!newVal) {
+      // Reset rotation when not spinning
+    }
   }
-})
+)
 </script>
 
 <template>
-  <div 
+  <div
     class="relative cursor-pointer transition-all duration-200"
     :class="{
       'scale-110': isSelected || isComputerChoice,
       'scale-105 hover:scale-110': !disabled && !isSelected && !isComputerChoice,
       'opacity-75 cursor-not-allowed': disabled,
-      'animate-pulse': isComputerChoice
+      'animate-pulse': isComputerChoice,
     }"
     @click="handleClick"
   >
     <!-- Selection ring for computer choice (primary, pulsing) -->
-    <div 
+    <div
       v-if="isComputerChoice"
       class="absolute rounded-full border-4 border-primary animate-pulse shadow-lg"
       :style="{ width: `${props.size}px`, height: `${props.size}px`, top: '0px', left: '0px' }"
     />
-    
+
     <!-- SVG Wheel -->
-    <svg 
-      :width="props.size" 
-      :height="props.size" 
-      viewBox="0 0 128 128"
-      class="drop-shadow-lg"
-    >
+    <svg :width="props.size" :height="props.size" viewBox="0 0 128 128" class="drop-shadow-lg">
       <!-- Wheel segments -->
       <g>
         <path
@@ -239,34 +238,22 @@ watch(() => props.isSpinning, (newVal) => {
           stroke-width="1"
         />
       </g>
-      
+
       <!-- Center circle -->
-      <circle
-        :cx="centerX"
-        :cy="centerY"
-        r="12"
-        fill="white"
-        stroke="black"
-        stroke-width="2"
-      />
-      
+      <circle :cx="centerX" :cy="centerY" r="12" fill="white" stroke="black" stroke-width="2" />
+
       <!-- Center dot -->
-      <circle
-        :cx="centerX"
-        :cy="centerY"
-        r="3"
-        fill="black"
-      />
-      
+      <circle :cx="centerX" :cy="centerY" r="3" fill="black" />
+
       <!-- Clock hand pointer -->
       <g
-        :style="{ 
+        :style="{
           transformOrigin: 'center center',
           // Always keep the pointer at the last outcome angle so it
           // stays on the winning/losing color after the spin completes.
           transform: `rotate(${targetRotation}deg)`,
           // Shorter spin duration for a snappier feel (see Jiwa-style tasks)
-          transition: props.isSpinning ? 'transform 1s ease-out' : 'none'
+          transition: props.isSpinning ? 'transform 1s ease-out' : 'none',
         }"
         @transitionend="handleAnimationComplete"
       >
@@ -280,7 +267,7 @@ watch(() => props.isSpinning, (newVal) => {
           stroke-width="3"
           stroke-linecap="round"
         />
-        
+
         <!-- Arrow tip -->
         <polygon
           :points="`${centerX},${centerY - radius + 2} ${centerX - 3},${centerY - radius + 8} ${centerX + 3},${centerY - radius + 8}`"

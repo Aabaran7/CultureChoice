@@ -239,7 +239,6 @@ timeline.pushRandomizedNode({
   options: [['number'], ['color']],
 })
 
-
 // roulette experiment
 timeline.pushSeqView({
   name: 'roulette',

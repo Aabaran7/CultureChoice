@@ -11,11 +11,11 @@ import { ThumbsDown, ThumbsUp, Frown, Smile } from 'lucide-vue-next'
 const props = defineProps({
   label: {
     type: String,
-    default: ''
+    default: '',
   },
   min: {
     type: Number,
-    default: 0
+    default: 0,
   },
   hideLabels: {
     type: Boolean,
@@ -47,20 +47,20 @@ const props = defineProps({
   },
   max: {
     type: Number,
-    default: 100
+    default: 100,
   },
   value: {
     type: Number,
-    default: null
+    default: null,
   },
   // Optional icon hints for the two ends of the slider
   leftIcon: {
     type: String,
-    default: '' // 'thumbs' | 'faces'
+    default: '', // 'thumbs' | 'faces'
   },
   rightIcon: {
     type: String,
-    default: '' // kept for symmetry; not strictly needed
+    default: '', // kept for symmetry; not strictly needed
   },
 })
 
@@ -97,10 +97,10 @@ const isQuickRatingSelected = (value) => currentValue.value === value
       <p v-if="subtitle" class="text-sm text-muted-foreground">{{ subtitle }}</p>
       <p v-else class="text-sm text-muted-foreground">Rate from {{ min }} to {{ max }}</p>
     </div>
-    
+
     <!-- Minimal value text (small, muted) -->
     <div v-if="!hideValue" class="text-center text-sm text-muted-foreground">{{ currentValue }}</div>
-    
+
     <!-- Slider with optional end icons -->
     <div class="px-4">
       <div class="flex items-center gap-3">
@@ -108,16 +108,16 @@ const isQuickRatingSelected = (value) => currentValue.value === value
           <component v-if="leftIcon === 'thumbs'" :is="ThumbsDown" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
           <component v-else-if="leftIcon === 'faces'" :is="Frown" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
         </div>
-      <input
-        type="range"
-        :min="min"
-        :max="max"
-        :step="1"
-        :value="currentValue"
-        @input="handleSliderChange"
-        :class="`w-full ${trackHeightClass || 'h-2'} bg-gray-200 rounded-lg appearance-none cursor-pointer slider`"
-        :style="`touch-action: manipulation; background: linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb ${((currentValue - min) / (max - min) * 100)}%, #e5e7eb 100%)`"
-      />
+        <input
+          type="range"
+          :min="min"
+          :max="max"
+          :step="1"
+          :value="currentValue"
+          @input="handleSliderChange"
+          :class="`w-full ${trackHeightClass || 'h-2'} bg-gray-200 rounded-lg appearance-none cursor-pointer slider`"
+          :style="`touch-action: manipulation; background: linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((currentValue - min) / (max - min)) * 100}%, #e5e7eb ${((currentValue - min) / (max - min)) * 100}%, #e5e7eb 100%)`"
+        />
         <div class="w-8 shrink-0 text-foreground flex items-center justify-center" aria-hidden="true">
           <component v-if="leftIcon === 'thumbs'" :is="ThumbsUp" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
           <component v-else-if="leftIcon === 'faces'" :is="Smile" :class="largeIcons ? 'w-10 h-10' : 'w-6 h-6'" />
@@ -130,11 +130,9 @@ const isQuickRatingSelected = (value) => currentValue.value === value
           at all
         </div>
         <div class="flex-1" />
-        <div class="w-8 shrink-0 text-[10px] leading-tight text-muted-foreground text-center">
-          extremely confident
-        </div>
+        <div class="w-8 shrink-0 text-[10px] leading-tight text-muted-foreground text-center">extremely confident</div>
       </div>
-      
+
       <!-- Scale labels -->
       <div v-if="!hideLabels" class="flex justify-between text-xs text-muted-foreground mt-2">
         <span>{{ min }}</span>
@@ -142,7 +140,7 @@ const isQuickRatingSelected = (value) => currentValue.value === value
         <span>{{ max }}</span>
       </div>
     </div>
-    
+
     <!-- No quick rating buttons for simplified UI -->
   </div>
 </template>

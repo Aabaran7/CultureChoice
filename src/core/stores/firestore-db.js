@@ -38,7 +38,8 @@ let auth = null
 let db = null
 
 // Check if Firebase config is valid (not just placeholder values)
-const hasValidFirebaseConfig = appconfig.firebaseConfig?.apiKey && 
+const hasValidFirebaseConfig =
+  appconfig.firebaseConfig?.apiKey &&
   appconfig.firebaseConfig.apiKey !== 'your-api-key-here' &&
   !appconfig.firebaseConfig.apiKey.includes('your-') &&
   appconfig.firebaseConfig.projectId &&
@@ -106,13 +107,13 @@ export const fsnow = () => Timestamp.now()
  */
 export const anonymousAuth = async () => {
   const log = useLog()
-  
+
   // Return null if Firebase is not configured
   if (!hasValidFirebaseConfig || !auth) {
     log.log('FIRESTORE-DB: Firebase not configured, skipping auth')
     return null
   }
-  
+
   try {
     const userCredential = await signInAnonymously(auth)
     log.log('FIRESTORE-DB: Anonymous auth successful')
@@ -194,13 +195,13 @@ const validateFirestoreData = (data, path = '') => {
  */
 export const updateSubjectDataRecord = async (data, docid) => {
   const log = useLog()
-  
+
   // Skip if Firebase is not enabled
   if (!db || !enableFirebase) {
     log.log('FIRESTORE-DB: Skipping update (Firebase disabled)')
     return Promise.resolve()
   }
-  
+
   try {
     validateFirestoreData(data)
     const docRef = doc(db, `${mode}/${appconfig.projectRef}/data/`, docid)
@@ -220,13 +221,13 @@ export const updateSubjectDataRecord = async (data, docid) => {
  */
 export const updatePrivateSubjectDataRecord = async (data, docid) => {
   const log = useLog()
-  
+
   // Skip if Firebase is not enabled
   if (!db || !enableFirebase) {
     log.log('FIRESTORE-DB: Skipping private update (Firebase disabled)')
     return Promise.resolve()
   }
-  
+
   // is it weird to have a aync method that doesn't return anything?
   try {
     const docRef = doc(db, `${mode}/${appconfig.projectRef}/data/${docid}/private/`, 'private_data')
