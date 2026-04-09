@@ -87,47 +87,13 @@ function validateMiniBlocks(matrix) {
  * @returns {number[][]} A 4×5 matrix with validated outcomes
  */
 export function generateMiniBlocks() {
-  const maxAttempts = 1000
-  
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    // Create 4×5 matrix
-    const matrix = [[], [], [], []]
-    
-    // Each row has k wins: [1, 2, 3, 4]
-    const winsPerRow = [1, 2, 3, 4]
-    
-    for (let row = 0; row < 4; row++) {
-      const numWins = winsPerRow[row]
-      const outcomes = [
-        ...Array(numWins).fill(1),
-        ...Array(5 - numWins).fill(0)
-      ]
-      matrix[row] = shuffleArray(outcomes)
-    }
-    
-    // Apply joint random column permutation
-    const columnPermutation = generatePermutation(5)
-    const permutedMatrix = applyColumnPermutation(matrix, columnPermutation)
-    
-    // Validate the matrix
-    if (validateMiniBlocks(permutedMatrix)) {
-      console.log(`Mini-blocks generated successfully after ${attempt + 1} attempts`)
-      console.log('Matrix:', permutedMatrix)
-      return permutedMatrix
-    }
-  }
-  
-  // Fallback matrix if generation fails
-  console.warn('Mini-block generation failed after 1000 attempts, using fallback matrix')
-  const fallbackMatrix = [
-    [1, 0, 1, 0, 0], // 20% - 1 win
-    [1, 1, 0, 1, 0], // 40% - 2 wins
-    [1, 1, 1, 0, 1], // 60% - 3 wins
-    [1, 1, 1, 1, 0]  // 80% - 4 wins
+  const fixedMatrix = [
+    [0, 0, 1, 0, 0], // 20% - 1 win
+    [1, 0, 1, 0, 0], // 40% - 2 wins
+    [1, 1, 0, 0, 1], // 60% - 3 wins
+    [1, 0, 1, 1, 1]  // 80% - 4 wins
   ]
-  
-  console.log('Using fallback matrix:', fallbackMatrix)
-  return fallbackMatrix
+  return fixedMatrix
 }
 
 /**
