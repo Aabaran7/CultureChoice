@@ -95,6 +95,25 @@ const tutorialStep = ref(IS_PRACTICE ? 0 : -1)
 const totalTrials = computed(() => api.persist.blocks.length * 4)
 const currentBlock = computed(() => api.persist.blocks[currentBlockIndex.value])
 const currentSubBlock = computed(() => currentBlock.value?.blockType)
+const lastLoggedBlockIndex = ref(-1)
+
+const logBlockStart = () => {
+  const block = currentBlock.value
+  if (!block) return
+  if (currentBlockIndex.value === lastLoggedBlockIndex.value) return
+  lastLoggedBlockIndex.value = currentBlockIndex.value
+
+  // blockSequencePosition is 1..10 within each round; block number is 1..30 overall
+  const blockNumber = currentBlockIndex.value + 1
+  console.log(
+    '[SpinningWheel][block-start]',
+    `block=${blockNumber}/30`,
+    `round=${block.round}`,
+    `pos=${block.blockSequencePosition}`,
+    `blockType=${block.blockType}`,
+    `miniBlockType=${block.miniBlockType}`,
+  )
+}
 const currentTrialData = computed(() => {
   const block = currentBlock.value
   return block?.trials?.[currentTrialInBlock.value]
@@ -188,6 +207,13 @@ const startExperiment = () => {
   phase.value = phases.BLOCK_CUE
   api.log.log('Experiment started - block cue (you decide)')
 }
+
+watch(
+  () => phase.value,
+  (nextPhase) => {
+    if (nextPhase === phases.BLOCK_CUE) logBlockStart()
+  },
+)
 
 const startNonAgencyComputerChoice = () => {
   // Computer selects a wheel; participant only confirms this choice.
