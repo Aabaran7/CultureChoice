@@ -97,6 +97,22 @@ const currentBlock = computed(() => api.persist.blocks[currentBlockIndex.value])
 const currentSubBlock = computed(() => currentBlock.value?.blockType)
 const lastLoggedBlockIndex = ref(-1)
 
+// Reaction times
+const selectionPhaseStartedAt = ref(null)
+const confidencePhaseStartedAt = ref(null)
+const satisfactionPhaseStartedAt = ref(null)
+const controlPhaseStartedAt = ref(null)
+
+const selectionRT = ref(null)
+const confidenceRT = ref(null)
+
+const getMiniBlockWinCategory = (miniBlockType) => {
+  if (miniBlockType === 2 || miniBlockType === 4) return 'low'
+  if (miniBlockType === 5) return 'medium'
+  if (miniBlockType === 1 || miniBlockType === 3) return 'high'
+  return null
+}
+
 const logBlockStart = () => {
   const block = currentBlock.value
   if (!block) return
@@ -212,6 +228,11 @@ watch(
   () => phase.value,
   (nextPhase) => {
     if (nextPhase === phases.BLOCK_CUE) logBlockStart()
+    if (nextPhase === phases.CHOICE || nextPhase === phases.APPROVAL) selectionPhaseStartedAt.value = Date.now()
+    if (nextPhase === phases.CONFIDENCE) confidencePhaseStartedAt.value = Date.now()
+    if (nextPhase === phases.AGENCY_SATISFACTION || nextPhase === phases.NO_AGENCY_SATISFACTION)
+      satisfactionPhaseStartedAt.value = Date.now()
+    if (nextPhase === phases.CONTROL_QUESTION) controlPhaseStartedAt.value = Date.now()
   },
 )
 
@@ -260,6 +281,7 @@ const handleWheelChoice = (wheelIndex) => {
     return
   }
 
+  selectionRT.value = selectionPhaseStartedAt.value ? Date.now() - selectionPhaseStartedAt.value : null
   selectedWheel.value = wheelIndex
   api.log.log('Wheel selected:', wheelIndex)
 
@@ -289,6 +311,7 @@ const handleComputerChoiceConfirm = (wheelIndex) => {
     return
   }
 
+  selectionRT.value = selectionPhaseStartedAt.value ? Date.now() - selectionPhaseStartedAt.value : null
   isApproved.value = false
   computerChoiceAcknowledged.value = true
   api.log.log('Non-agency trial - participant confirmed computer choice:', wheelIndex)
@@ -311,6 +334,7 @@ const handleConfidenceRating = (rating) => {
 const proceedToSpin = () => {
   if (confidenceRating.value === null) return
   
+  confidenceRT.value = confidencePhaseStartedAt.value ? Date.now() - confidencePhaseStartedAt.value : null
   phase.value = phases.SPIN
   spinComplete.value = false
   // Points are determined by the pre-generated outcome (not by the animation),
@@ -353,6 +377,25 @@ const completeCurrentTrial = () => {
   // Apply points for this trial
   totalPoints.value += trialPoints.value
 
+  const triangleOrientation = isPointUp.value ? 'pointUp' : 'pointDown'
+  const selectedSlot = wheelCornerIds.value.indexOf(selectedWheel.value)
+  const wheelPosition =
+    triangleOrientation === 'pointUp'
+      ? selectedSlot === 0
+        ? 'top'
+        : selectedSlot === 1
+          ? 'bottomLeft'
+          : selectedSlot === 2
+            ? 'bottomRight'
+            : null
+      : selectedSlot === 0
+        ? 'topLeft'
+        : selectedSlot === 1
+          ? 'topRight'
+          : selectedSlot === 2
+            ? 'bottom'
+            : null
+
   // Record trial data
   const trialData = {
     round: currentBlock.value.round,
@@ -360,6 +403,10 @@ const completeCurrentTrial = () => {
     miniBlockType: currentBlock.value.miniBlockType,
     blockType: currentBlock.value.blockType,
     trialInBlock: currentTrialInBlock.value,
+    selectionRT: selectionRT.value,
+    confidenceRT: confidenceRT.value,
+    wheelPosition,
+    triangleOrientation,
     ...currentTrialData.value,
     selectedWheel: selectedWheel.value,
     isApproved: isApproved.value,
@@ -387,6 +434,8 @@ const completeCurrentTrial = () => {
   spinComplete.value = false
   isApproved.value = null
   trialPoints.value = 0
+  selectionRT.value = null
+  confidenceRT.value = null
 
   // Move to next trial within current sub-block
   currentTrialInBlock.value++
@@ -419,12 +468,15 @@ const completeCurrentTrial = () => {
 }
 
 const completeAgencySatisfaction = () => {
+  const satisfactionRT = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     api.recordData({
       round: currentBlock.value.round,
       blockSequencePosition: currentBlock.value.blockSequencePosition,
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
+      miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
+      satisfactionRT,
       agencySatisfaction: agencySatisfaction.value,
     })
     api.saveData()
@@ -443,12 +495,15 @@ const completeAgencySatisfaction = () => {
 }
 
 const completeNoAgencySatisfaction = () => {
+  const satisfactionRT = satisfactionPhaseStartedAt.value ? Date.now() - satisfactionPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     api.recordData({
       round: currentBlock.value.round,
       blockSequencePosition: currentBlock.value.blockSequencePosition,
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
+      miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
+      satisfactionRT,
       noAgencySatisfaction: noAgencySatisfaction.value,
     })
     api.saveData()
@@ -469,12 +524,15 @@ const completeNoAgencySatisfaction = () => {
 const completeControlQuestion = () => {
   if (controlRating.value === null) return
 
+  const controlRT = controlPhaseStartedAt.value ? Date.now() - controlPhaseStartedAt.value : null
   if (!IS_PRACTICE) {
     const payload = {
       round: currentBlock.value.round,
       blockSequencePosition: currentBlock.value.blockSequencePosition,
       miniBlockType: currentBlock.value.miniBlockType,
       blockType: currentBlock.value.blockType,
+      miniBlockWinCategory: getMiniBlockWinCategory(currentBlock.value.miniBlockType),
+      controlRT,
     }
     // Store control rating in both condition keys so analyses can separate by block type.
     if (currentBlock.value.blockType === 'agency') {
